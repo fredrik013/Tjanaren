@@ -1,0 +1,4444 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.github/
+  workflows/
+    dotnet-desktop.yml
+Tjanaren/
+  Core/
+    Inventory.cs
+    Position.cs
+    Rumskarta.cs
+    Spelare.cs
+    Spelmotor.cs
+    StoryState.cs
+    WorldMap.cs
+  Ljudeffekter/
+    DoorOpening.mp3
+  Modeller/
+    Saker/
+      AllmanSak.cs
+      Inredning.cs
+      Klader.cs
+      Livsmedel.cs
+      Redskap.cs
+    Spelsak.cs
+  Rooms/
+    Bibliotek.cs
+    Gardsplan.cs
+    Glasveranda.cs
+    Hall.cs
+    Herrum.cs
+    InreHall.cs
+    Kallare.cs
+    Kok.cs
+    Matkallare.cs
+    Omkladningsrum.cs
+    OvreHall.cs
+    Pannrum.cs
+    Rum.cs
+    Skjul.cs
+    Sovrum.cs
+    Stadskrubb.cs
+    Tjanarbadrum.cs
+    Tjanarrum.cs
+    Tradgard.cs
+    Tvattstuga.cs
+    Vardagsrum.cs
+    VonKrangelBadrum.cs
+  Form1.cs
+  Form1.Designer.cs
+  Form1.resx
+  Program.cs
+  readme.md
+  Tjanaren.csproj
+.gitattributes
+.gitignore
+Tjanaren.sln
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="Tjanaren/readme.md">
+# Tjänaren – ett humoristiskt textäventyr på svenska
+
+## Bakgrunden till Tjänaren
+
+Under min praktik arbetade jag med projektet *VR i vården*, där min huvudsakliga uppgift var att färdigställa en webbportal för hantering av upplevelser och användare.
+
+När arbetet kom in på utvecklingen av själva upplevelserna upptäckte jag ett problem. De etablerade verktygen för spelutveckling är generellt inte tillgängliga med skärmläsare.
+
+Jag undersökte möjligheterna och hittade inget som fungerade för mig.
+
+Det väckte en fråga som jag spontant ställde till AI:
+
+**"Kan vi utveckla ett spel som är tillgängligt för blinda?" * *
+
+Den frågan blev startskottet för *Tjänaren*, ett svenskspråkigt textäventyr för Windows där tillgänglighet med tangentbord och skärmläsare är en grundläggande del av utvecklingen.
+
+## Från idé till spel
+
+Som blind har jag under många år spelat textbaserade äventyrsspel. Till skillnad från traditionella grafiska spel kan textäventyr göras tillgängliga med hjälp av tangentbord och skärmläsare.
+
+En annan anledning till att jag valde just textäventyr är att utbudet på svenska är begränsat. Det finns gamla klassiker som *Stugan*, men jag ville skapa något nytt, utvecklat för Windows.
+
+Min ambition var inte att skapa ett textäventyr där spelaren bara går mellan olika rum och utför självklara uppgifter. Jag ville skapa ett riktigt äventyr, med en berättelse som engagerar, humoristiska inslag och pussel som kräver eftertanke.
+
+Resultatet blev idén till *Tjänaren*, där spelaren arbetar åt den högfärdiga familjen von Krångel. Här gäller det att utföra sina arbetsuppgifter, lösa problem och försöka hålla sig väl med ett herrskap som inte direkt är känt för sin ödmjukhet.
+
+Humorn är en viktig del av spelidén. Syrliga kommentarer, små gliringar och oväntade reaktioner ska bidra till att göra spelupplevelsen underhållande.
+
+Samtidigt ska pusslen bjuda på motstånd. Min erfarenhet av äventyrsspel har lärt mig att en stor del av nöjet ligger i att själv lista ut hur saker och ting hänger ihop.
+
+## Från Program.cs till en återanvändbar spelmotor
+
+När utvecklingen av *Tjänaren* började var det en enkel konsolapplikation i C#. All kod låg i en enda fil, `Program.cs`, och målet var till en början att utforska hur ett textbaserat spel skulle kunna fungera.
+
+Men i takt med att nya rum, föremål och spelmekaniker tillkom växte också behovet av en bättre struktur.
+
+Jag började därför dela upp koden i separata klasser med tydliga ansvarsområden. Spelmotorn fick hantera spelarens kommandon och spelets övergripande funktioner, medan de olika rummen fick egna klasser som hanterar sina beskrivningar, föremål och händelser.
+
+Även spelarens inventarier, utrustning och de tillstånd som påverkar berättelsens fortsättning fick egna delar i strukturen.
+
+Så småningom flyttades spelet från konsolen till Windows Forms, där jag kunde skapa ett gränssnitt anpassat för tangentbordsnavigering och skärmläsare.
+
+Det var först efter hand som jag insåg vad jag faktiskt hade byggt. Utan att det varit min ursprungliga avsikt hade projektet utvecklats till en spelmotor som till stora delar var fristående från själva berättelsen.
+
+Det innebar att grunden skulle kunna återanvändas för helt andra textäventyr genom att skapa nya rum, föremål och berättelser, utan att behöva börja om från början.
+
+För mig har projektet också varit ett sätt att fördjupa mina kunskaper i objektorienterad programmering. Det som började som en relativt liten övning har utvecklats till ett större projekt där jag fått omsätta teori i praktiken.
+
+## Tillgänglighet och användarupplevelse
+
+Tillgänglighet har varit en grundläggande del av *Tjänaren* sedan projektet startade. Som blind utvecklare använder jag själv skärmläsare och har därför kunnat utgå från mina egna erfarenheter när jag utformat spelets gränssnitt.
+
+Spelet är utvecklat för Windows med Windows Forms och är tänkt att kunna spelas med tangentbord och skärmläsare, utan att spelaren behöver använda musen.
+
+Spelaren navigerar mellan olika rum med piltangenterna, medan information om omgivningen, föremål och händelser presenteras i text. Inventarier och andra funktioner hanteras också via tangentbordet.
+
+En viktig del av utvecklingsarbetet har varit att undersöka hur gränssnittets fokus fungerar tillsammans med skärmläsare.
+
+Jag har också arbetat med att göra spelets olika funktioner begripliga utan visuella ledtrådar. Målet är att spelaren ska kunna utforska omgivningen, lösa pussel och följa berättelsen genom text och tangentbordsstyrning.
+
+Tillgängligheten utvecklas och testas fortlöpande i takt med att spelet får fler funktioner. Ambitionen är att skapa en spelupplevelse där tillgänglighet är en självklar del av konstruktionen, inte något som läggs till i efterhand.
+
+## Spelmekanik och funktioner
+
+I *Tjänaren* får spelaren utforska familjen von Krångels hem och dess omgivningar. Som tjänare förväntas man utföra olika arbetsuppgifter och lösa de problem som uppstår, helst utan att dra på sig herrskapets missnöje.
+
+Spelet bygger på klassiska textäventyrsmekanismer där spelaren undersöker sin omgivning, samlar föremål och använder dem för att lösa olika pussel.
+
+Föremål kan förvaras i spelarens inventarium, och vissa uppgifter kräver att rätt verktyg eller utrustning används vid rätt tillfälle.
+
+Spelarens handlingar påverkar också berättelsens fortsättning. Vissa händelser och möjligheter blir tillgängliga först när andra uppgifter har genomförts.
+
+En särskild spelmekanik är systemet med övertramp. Familjen von Krångel har begränsat tålamod med sin personal, och vissa mindre välbetänkta handlingar kan få konsekvenser.
+
+Ambitionen är att kombinera dessa mekanismer med en humoristisk berättelse och pussel som kräver att spelaren tänker efter, experimenterar och använder sin uppfinningsrikedom.
+
+## Projektstatus och fortsatt utveckling
+
+*Tjänaren* är fortfarande under aktiv utveckling och publiceras på GitHub för att visa mitt arbete med C#, objektorienterad programmering, tillgänglighet och utveckling av en återanvändbar spelmotor.
+
+Projektet är ännu inte färdigt för en officiell spelrelease. Berättelsen, pusslen och vissa funktioner utvecklas fortfarande, samtidigt som spelet testas och förbättras.
+
+Någon färdig körbar version för nedladdning finns därför inte i nuläget.
+
+Målet är att färdigställa spelet och på sikt kunna erbjuda en komplett spelupplevelse för Windows.
+</file>
+
+<file path=".gitattributes">
+###############################################################################
+# Set default behavior to automatically normalize line endings.
+###############################################################################
+* text=auto
+
+###############################################################################
+# Set default behavior for command prompt diff.
+#
+# This is need for earlier builds of msysgit that does not have it on by
+# default for csharp files.
+# Note: This is only used by command line
+###############################################################################
+#*.cs     diff=csharp
+
+###############################################################################
+# Set the merge driver for project and solution files
+#
+# Merging from the command prompt will add diff markers to the files if there
+# are conflicts (Merging from VS is not affected by the settings below, in VS
+# the diff markers are never inserted). Diff markers may cause the following 
+# file extensions to fail to load in VS. An alternative would be to treat
+# these files as binary and thus will always conflict and require user
+# intervention with every merge. To do so, just uncomment the entries below
+###############################################################################
+#*.sln       merge=binary
+#*.csproj    merge=binary
+#*.vbproj    merge=binary
+#*.vcxproj   merge=binary
+#*.vcproj    merge=binary
+#*.dbproj    merge=binary
+#*.fsproj    merge=binary
+#*.lsproj    merge=binary
+#*.wixproj   merge=binary
+#*.modelproj merge=binary
+#*.sqlproj   merge=binary
+#*.wwaproj   merge=binary
+
+###############################################################################
+# behavior for image files
+#
+# image files are treated as binary by default.
+###############################################################################
+#*.jpg   binary
+#*.png   binary
+#*.gif   binary
+
+###############################################################################
+# diff behavior for common document formats
+# 
+# Convert binary document formats to text before diffing them. This feature
+# is only available from the command line. Turn it on by uncommenting the 
+# entries below.
+###############################################################################
+#*.doc   diff=astextplain
+#*.DOC   diff=astextplain
+#*.docx  diff=astextplain
+#*.DOCX  diff=astextplain
+#*.dot   diff=astextplain
+#*.DOT   diff=astextplain
+#*.pdf   diff=astextplain
+#*.PDF   diff=astextplain
+#*.rtf   diff=astextplain
+#*.RTF   diff=astextplain
+</file>
+
+<file path=".gitignore">
+## Ignore Visual Studio temporary files, build results, and
+## files generated by popular Visual Studio add-ons.
+##
+## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono auto generated files
+mono_crash.*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+# Uncomment if you have tasks that create the project's static files in wwwroot
+#wwwroot/
+
+# Visual Studio 2017 auto generated files
+Generated\ Files/
+
+# MSTest test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Build Results of an ATL Project
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+# Benchmark Results
+BenchmarkDotNet.Artifacts/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# StyleCop
+StyleCopReport.xml
+
+# Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Chutzpah Test files
+_Chutzpah*
+
+# Visual C++ cache files
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio Trace Files
+*.e2e
+
+# TFS 2012 Local Workspace
+$tf/
+
+# Guidance Automation Toolkit
+*.gpState
+
+# ReSharper is a .NET coding add-in
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity is a build add-in
+_TeamCity*
+
+# DotCover is a Code Coverage Tool
+*.dotCover
+
+# AxoCover is a Code Coverage Tool
+.axoCover/*
+!.axoCover/settings.json
+
+# Coverlet is a free, cross platform Code Coverage Tool
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Visual Studio code coverage results
+*.coverage
+*.coveragexml
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+
+# Web workbench (sass)
+.sass-cache/
+
+# Installshield output folder
+[Ee]xpress/
+
+# DocProject is a documentation generator add-in
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+# Click-Once directory
+publish/
+
+# Publish Web Output
+*.[Pp]ublish.xml
+*.azurePubxml
+# Note: Comment the next line if you want to checkin your web deploy settings,
+# but database connection strings (with potential passwords) will be unencrypted
+*.pubxml
+*.publishproj
+
+# Microsoft Azure Web App publish settings. Comment the next line if you want to
+# checkin your Azure Web App publish settings, but sensitive information contained
+# in these scripts will be unencrypted
+PublishScripts/
+
+# NuGet Packages
+*.nupkg
+# NuGet Symbol Packages
+*.snupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+# Uncomment if necessary however generally it will be regenerated when needed
+#!**/[Pp]ackages/repositories.config
+# NuGet v3's project.json files produces more ignorable files
+*.nuget.props
+*.nuget.targets
+
+# Microsoft Azure Build Output
+csx/
+*.build.csdef
+
+# Microsoft Azure Emulator
+ecf/
+rcf/
+
+# Windows Store app package directories and files
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+
+# Visual Studio cache files
+# files ending in .cache can be ignored
+*.[Cc]ache
+# but keep track of directories ending in .cache
+!?*.[Cc]ache/
+
+# Others
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+# Including strong name files can present a security risk
+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
+#*.snk
+
+# Since there are multiple workflows, uncomment next line to ignore bower_components
+# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
+#bower_components/
+
+# RIA/Silverlight projects
+Generated_Code/
+
+# Backup & report files from converting an old project file
+# to a newer Visual Studio version. Backup files are not needed,
+# because we have git ;-)
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+
+# SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+# Business Intelligence projects
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+
+# Microsoft Fakes
+FakesAssemblies/
+
+# GhostDoc plugin setting file
+*.GhostDoc.xml
+
+# Node.js Tools for Visual Studio
+.ntvs_analysis.dat
+node_modules/
+
+# Visual Studio 6 build log
+*.plg
+
+# Visual Studio 6 workspace options file
+*.opt
+
+# Visual Studio 6 auto-generated workspace file (contains which files were open etc.)
+*.vbw
+
+# Visual Studio LightSwitch build output
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+_Pvt_Extensions
+
+# Paket dependency manager
+.paket/paket.exe
+paket-files/
+
+# FAKE - F# Make
+.fake/
+
+# CodeRush personal settings
+.cr/personal
+
+# Python Tools for Visual Studio (PTVS)
+__pycache__/
+*.pyc
+
+# Cake - Uncomment if you are using it
+# tools/**
+# !tools/packages.config
+
+# Tabs Studio
+*.tss
+
+# Telerik's JustMock configuration file
+*.jmconfig
+
+# BizTalk build output
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI analysis results
+OpenCover/
+
+# Azure Stream Analytics local run output
+ASALocalRun/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# NVidia Nsight GPU debugger configuration file
+*.nvuser
+
+# MFractors (Xamarin productivity tool) working folder
+.mfractor/
+
+# Local History for Visual Studio
+.localhistory/
+
+# BeatPulse healthcheck temp database
+healthchecksdb
+
+# Backup folder for Package Reference Convert tool in Visual Studio 2017
+MigrationBackup/
+
+# Ionide (cross platform F# VS Code tools) working folder
+.ionide/
+
+# Fody - auto-generated XML schema
+FodyWeavers.xsd
+</file>
+
+<file path=".github/workflows/dotnet-desktop.yml">
+name: Build Tjanaren
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Tjanaren.sln
+
+      - name: Build solution
+        run: dotnet build Tjanaren.sln --configuration Release --no-restore
+</file>
+
+<file path="Tjanaren/Core/Position.cs">
+namespace Tjanaren.Core
+{
+    /// <summary>
+    /// Representerar en koordinat i spelvärlden (X, Y, Z).
+    /// Använder 'record' för automatisk hantering av jämförelser.
+    /// </summary>
+    public record Position(int X, int Y, int Z);
+}
+</file>
+
+<file path="Tjanaren/Core/WorldMap.cs">
+using Tjanaren.Rooms;
+
+namespace Tjanaren.Core
+{
+    public class WorldMap
+    {
+        // En ordbok som kopplar en koordinat till ett specifikt rum
+        private readonly Dictionary<Position, Rum> _rooms = new Dictionary<Position, Rum>();
+
+        // Metod för att lägga till rum på kartan
+        public void LaggTillRum(Position pos, Rum rum)
+        {
+            if (!_rooms.ContainsKey(pos))
+            {
+                _rooms.Add(pos, rum);
+            }
+        }
+
+        // Metod för att hämta ett rum baserat på koordinater
+        public Rum HamtaRum(Position pos)
+        {
+            if (_rooms.TryGetValue(pos, out var rum))
+            {
+                return rum;
+            }
+            return null; // Inget rum på denna position
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Saker/Inredning.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Modeller.Saker
+{
+    public class Inredning : Spelsak
+    {
+        public Inredning(string namn, string beskrivning, bool kanplockasupp = false, bool argomd = false)
+            : base(namn, beskrivning, kanplockasupp, argomd)
+        {
+
+        }
+
+        public override string Anvand(Spelare spelare, StoryState story)
+        {
+            return "Du kan inte använda " + Namn + ".";
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Spelsak.cs">
+using Tjanaren.Core;
+
+namespace Tjanaren.Modeller
+{
+    public abstract class Spelsak
+    {
+        public string Namn { get; set; }
+
+        public string Beskrivning { get; set; }
+
+        public string Anvandningsmeddelande { get; set; } = "";
+
+        public bool KanPlockasUpp { get; set; }
+
+        public bool ArGomd { get; set; }
+
+        public bool ArAktiv { get; set; }
+
+        public bool ForsvinnerVidAnvandning { get; set; } = false;
+
+        public Spelsak(string namn, string beskrivning, bool kanplockasupp = true, bool argomd = false)
+        {
+            Namn = namn;
+            Beskrivning = beskrivning;
+            KanPlockasUpp = kanplockasupp;
+            ArGomd = argomd;
+            ArAktiv = false;
+        }
+
+        public abstract string Anvand(Spelare spelare, StoryState story);
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Matkallare.cs">
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Matkallare : Rum
+    {
+        public Matkallare() : base("Matkällaren", "Du är i en matkällare. Det är kallt och fuktigt här. Det finns en dörr som leder ut.")
+        {
+            VisaNamn = "i matkällaren";
+            OppnaUtgangar("Soder");
+
+            SakerIRummet.Add(new Livsmedel("En whiskyflaska", "En flaska Jameson som ser väldigt dyr ut.", Livsmedelstyp.Sprit)
+            { Anvandningsmeddelande = "Du klunkar i dig whiskyflaskan och känner dig på mycket bra humör. Nu jäklar ska världsproblemen lösas! Skål!" });
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Form1.Designer.cs">
+namespace Tjanaren
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(560, 270);
+            Margin = new Padding(2);
+            Name = "Form1";
+            Text = "Tjänaren";
+            ResumeLayout(false);
+        }
+
+        #endregion
+    }
+}
+</file>
+
+<file path="Tjanaren/Form1.resx">
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>
+</file>
+
+<file path="Tjanaren/Program.cs">
+namespace Tjanaren
+{
+    internal static class Program
+    {
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            // To customize application configuration such as set high DPI settings or default font,
+            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
+            Application.Run(new Form1());
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren.sln">
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37012.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tjanaren", "Tjanaren\Tjanaren.csproj", "{BCC2ED22-A817-F80E-15A2-4C46D897339A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BCC2ED22-A817-F80E-15A2-4C46D897339A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCC2ED22-A817-F80E-15A2-4C46D897339A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCC2ED22-A817-F80E-15A2-4C46D897339A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCC2ED22-A817-F80E-15A2-4C46D897339A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EB43FDF2-F591-4343-8B4F-27E92A9D389A}
+	EndGlobalSection
+EndGlobal
+</file>
+
+<file path="Tjanaren/Core/Inventory.cs">
+using Tjanaren.Modeller;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Core
+{
+    public class Inventory
+    {
+        private List<Spelsak> _saker = new List<Spelsak>();
+
+        public int MarkeratIndex { get; set; } = 0;
+
+        public void LaggTill(Spelsak sak) => _saker.Add(sak);
+        public List<Spelsak> GetAllaSaker() => _saker;
+        public bool HarForemal(string namn) => _saker.Any(s => s.Namn.Equals(namn, StringComparison.OrdinalIgnoreCase));
+
+        public string HanteraInmatning(ConsoleKey tangent, Spelare spelare, StoryState story, Action stangMeny)
+        {
+            if (_saker.Count == 0) return "Ryggsäcken är tom.";
+
+            switch (tangent)
+            {
+                case ConsoleKey.Enter:
+                    var valdSak = _saker[MarkeratIndex];
+                    string svar = HanteraUtrustning(valdSak, spelare, story, this);
+
+                    if (valdSak.ForsvinnerVidAnvandning)
+                        _saker.Remove(valdSak);
+
+                    return svar;
+
+                case ConsoleKey.U:
+                    var sakAttSe = _saker[MarkeratIndex];
+                    return string.IsNullOrWhiteSpace(sakAttSe.Beskrivning)
+                           ? $"Det finns inget särskilt att notera om {sakAttSe.Namn}."
+                           : sakAttSe.Beskrivning;
+
+                case ConsoleKey.Delete:
+                    var sakAttSlappa = _saker[MarkeratIndex];
+
+                    if (sakAttSlappa is Klader plagg)
+                    {
+                        plagg.ArAktiv = false;
+                        if (plagg.Typ == Bekladnadstyp.Ute || plagg.Typ == Bekladnadstyp.Inne || plagg.Typ == Bekladnadstyp.Skydd)
+                            spelare.AktivtSkodon = "";
+                    }
+
+                    spelare.NuvarandeRum.SakerIRummet.Add(sakAttSlappa);
+                    _saker.RemoveAt(MarkeratIndex);
+
+                    return $"Du lämnade {sakAttSlappa.Namn} i {spelare.NuvarandeRum.Namn}.";
+
+                case ConsoleKey.Escape:
+                case ConsoleKey.I:
+                    stangMeny();
+                    return "";
+            }
+
+            return "";
+        }
+
+        public static string HanteraUtrustning(Spelsak sak, Spelare spelare, StoryState story, Inventory inv)
+        {
+            if (sak is Klader plagg)
+            {
+                // Kontrollera krockar och lager-ordning (Original-logik)
+                if (inv != null && !plagg.ArAktiv)
+                {
+                    var aktivaPaSammaStalle = inv.GetAllaSaker().OfType<Klader>()
+                                                 .Where(k => k.ArAktiv && k.Placering == plagg.Placering);
+
+                    foreach (var annat in aktivaPaSammaStalle)
+                    {
+                        if (annat.Lager == plagg.Lager)
+                        {
+                            annat.Anvand(spelare, story);
+                        }
+
+                        if (annat.Lager > plagg.Lager)
+                        {
+                            return $"Du kan inte ta på dig {plagg.Namn.ToLower()} utanpå {annat.Namn.ToLower()}!";
+                        }
+                    }
+                }
+
+                // Kör plaggets logik
+                string meddelandeFrånPlagget = plagg.Anvand(spelare, story);
+
+                // ÅTERSTÄLLD LOGIK: Uppdatera AktivtSkodon baserat på dina original-regler
+                switch (plagg.Typ)
+                {
+                    case Bekladnadstyp.Ute:
+                    case Bekladnadstyp.Inne:
+                    case Bekladnadstyp.Skydd:
+                        if (plagg.Placering == Kroppsdel.Fot && plagg.Lager != BekladnadsLager.Underst)
+                        {
+                            // Om plagget blev aktivt, sätt typen. Annars nollställ.
+                            spelare.AktivtSkodon = plagg.ArAktiv ? plagg.Typ.ToString() : "";
+                        }
+                        break;
+                }
+
+                return meddelandeFrånPlagget;
+            }
+
+            if (sak is Redskap redskap)
+            {
+                return redskap.Anvand(spelare, story);
+            }
+
+            if (sak is AllmanSak allmanSak)
+            {
+                string svar = allmanSak.Anvand(spelare, story);
+                if (allmanSak.ArAktiv && inv != null)
+                {
+                    foreach (var a in inv.GetAllaSaker().OfType<AllmanSak>())
+                    {
+                        if (a != allmanSak) a.ArAktiv = false;
+                    }
+                }
+                return svar;
+            }
+
+            if (sak is Livsmedel livsmedel)
+            {
+                return livsmedel.Anvand(spelare, story);
+            }
+
+            return sak.Anvand(spelare, story);
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Saker/AllmanSak.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Modeller.Saker
+{
+    public class AllmanSak : Spelsak
+    {
+        public Action<Spelare>? Specialeffekt { get; set; }
+
+        public AllmanSak(string namn, string beskrivning, bool kanplockasupp = true, bool argomd = false, bool arAktiv = false)
+            : base(namn, beskrivning, kanplockasupp, argomd)
+        {
+            ArAktiv = arAktiv;
+        }
+        public override string Anvand(Spelare spelare, StoryState story)
+        {
+            // Vi skiftar status: var den aktiv blir den inaktiv och tvärtom
+            ArAktiv = !ArAktiv;
+
+            if (ArAktiv)
+            {
+                return $"Du tar fram {Namn} och håller den i ett stadigt grepp.";
+            }
+            else
+            {
+                return $"Du stoppar ner {Namn} i ryggsäcken igen.";
+            }
+        }
+
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Saker/Klader.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Modeller.Saker
+{
+    public enum Bekladnadstyp
+    {
+        Inne = 0,
+        Ute = 1,
+        Skydd = 2,
+        Plagg = 3,
+        Arbete = 4
+    }
+
+    public enum Kroppsdel
+    {
+        Huvud = 0,
+        Torso = 1,
+        Hand = 2,
+        Fot = 3,
+        Nederdel = 4,
+        Helakroppen = 5
+    }
+
+    public enum BekladnadsLager
+    {
+        Underst = 0,
+        Mellan = 1,
+        Ytterst = 2
+    }
+
+    public class Klader : Spelsak
+    {
+        public Bekladnadstyp Typ { get; set; }
+
+        public Kroppsdel Placering { get; set; }
+
+        public BekladnadsLager Lager { get; set; }
+
+        public string MeddelandePa { get; set; } // Ny: Eget meddelande vid PÅ
+
+        public string MeddelandeAv { get; set; } // Ny: Eget meddelande vid AV
+
+        public bool SkyddarMotVatten { get; set; }
+
+        public Klader(string namn, string beskrivning, Bekladnadstyp typ, Kroppsdel placering, BekladnadsLager lager, bool skyddarmotvatten,
+                              bool kanplockasupp, bool argomd, string meddelandePa = "", string meddelandeAv = "")
+                    : base(namn, beskrivning, kanplockasupp, argomd)
+        {
+            Typ = typ;
+            Placering = placering;
+            Lager = lager;
+            SkyddarMotVatten = skyddarmotvatten;
+            MeddelandePa = string.IsNullOrEmpty(meddelandePa) ? $"Du tar på dig {namn}." : meddelandePa;
+            MeddelandeAv = string.IsNullOrEmpty(meddelandeAv) ? $"Du tar av dig {namn}." : meddelandeAv;
+        }
+
+        public override string Anvand(Spelare spelare, StoryState story)
+        {
+            ArAktiv = !ArAktiv;
+            string meddelande = ArAktiv ? MeddelandePa : MeddelandeAv;
+
+            // Här ser vi till att oavsett om enumen heter Bekladnadstyp 
+            // så skickar vi "pa_inne", "pa_ute" eller "pa_skydd" till rummet.
+            string handlingStrang = (ArAktiv ? "pa_" : "av_") + Typ.ToString().ToLower();
+            string reaktion = spelare.NuvarandeRum.ReageraPaHandling(handlingStrang);
+
+            return string.IsNullOrWhiteSpace(reaktion)
+                ? meddelande
+                : meddelande + Environment.NewLine + reaktion;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Saker/Livsmedel.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Modeller.Saker
+{
+    public enum Livsmedelstyp
+    {
+        Mat = 0,
+        Dryck = 1,
+        Sprit = 2
+    }
+
+    public class Livsmedel : Spelsak
+    {
+        public Livsmedelstyp Typ { get; set; }
+
+        public Livsmedel(string namn, string beskrivning, Livsmedelstyp Typ, bool kanPlockasUpp = true, bool arGomd = false)
+            : base(namn, beskrivning)
+        {
+            this.Typ = Typ;
+            KanPlockasUpp = kanPlockasUpp;
+            ArGomd = arGomd;
+        }
+
+        public override string Anvand(Spelare spelare, StoryState story)
+        {
+            // Allt livsmedel försvinner när det används
+            ForsvinnerVidAnvandning = true;
+
+            // Logik baserad på typ
+            switch (Typ)
+            {
+                case Livsmedelstyp.Mat:
+                    story.HarAtitBrod = true;
+                    break;
+
+                case Livsmedelstyp.Sprit:
+                    story.HarDruckitSprit = true;
+                    story.AntalOvertramp++;
+                    return "Du öppnar flaskan och tar en klunk. " +
+                           "Du hinner knappt svälja innan herr von Krångel dyker upp. " +
+                           "\"Vad i hela helvete tar du dig till?! " +
+                           "Du understår dig väl inte till att dricka upp min finaste whisky!\"";
+
+                default:
+                    break;
+
+            }
+
+            return Anvandningsmeddelande;
+        }
+
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Gardsplan.cs">
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Gardsplan : Rum
+    {
+        public Gardsplan() : base("Gårdsplanen", "Du står på en grusad gårdsplan. Den röda stugan med sina vita knutar ser inbjudande ut i solskenet. " +
+        "Rakt framför dig, åt norr, leder en gammal trädörr in till huset." + "Till höger skymtar man ett gammalt träskjul och till vänster skymtar man en grind.")
+        {
+            VisaNamn = "på gårdsplanen";
+            OppnaUtgangar("Norr", "Vaster", "Oster");
+            SakerIRummet.Add(new Redskap(
+                            "Spade",
+                            "En rostig men rejäl spade.",
+                            arAktiv: true
+                        ));
+        }
+
+
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Herrum.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Herrum : Rum
+    {
+        public Herrum() : base("Herrum",
+            "Du kliver in i ett påkostat herrum. Väggarna är klädda " +
+"med mörka träpaneler och luften bär en tydlig doft av " +
+"gammalt läder och piprök. " +
+"Ett bastant skrivbord av massiv ek dominerar rummet. " +
+"På skrivbordet ligger flera prydligt ordnade dokument " +
+"och en tung brevpress. " +
+"Vid ena väggen står en djup läderfåtölj som ser ut att " +
+"vara lika gammal som husets herre. " +
+"Bredvid fåtöljen finns ett litet sidobord med ett " +
+"elegant rökställ. I rökstället vilar en pipa och " +
+"bredvid står ett rejält askfat. " +
+"Här inne råder en helt annan standard än i " +
+"tjänstefolkets utrymmen. Herr von Krångel har " +
+"uppenbarligen aldrig ansett att sparsamhet behöver " +
+"gälla honom själv."
+            )
+        {
+            VisaNamn = "i herrummet";
+            OppnaUtgangar("Vaster");
+
+            SakerIRummet.Add(new Inredning("Skrivbord", "Du undersöker det bastanta ekskrivbordet. Träytan är " +
+"blankpolerad och kanterna är omsorgsfullt snidade. " +
+"På skrivbordet ligger en tung brevpress av mässing " +
+"och flera dokument ordnade i prydliga högar. " +
+"En gammaldags skrivbordslampa kastar ett varmt sken " +
+"över handlingarna. Det verkar som om herr von Krångel " +
+"fortfarande ägnar en hel del tid åt pappersarbete, " +
+"trots att han sedan länge lämnat arbetslivet bakom sig.", false, false));
+
+            SakerIRummet.Add(new Inredning("Dokument", "Du börjar försiktigt bläddra bland dokumenten på " +
+"skrivbordet. De flesta verkar vara gamla juridiska " +
+"handlingar, prydligt sorterade efter datum. " +
+"På flera av dem återkommer namnet Karl Wilhelm von Krångel, " +
+"före detta domare. " +
+"Ett särskilt dokument fångar din uppmärksamhet. " +
+"Det verkar vara ett utkast till en rättslig skrivelse " +
+"angående stöld, olovligt nyttjande och åverkan på " +
+"privat egendom. " +
+"Dokumentet är ännu inte undertecknat, men formuleringarna " +
+"är synnerligen skarpa. " +
+"Du får en obehaglig känsla av att herr von Krångel " +
+"fortfarande betraktar varje övertramp som ett brottmål. " +
+"Du lägger försiktigt tillbaka handlingarna precis " +
+"som du fann dem.", false, false));
+
+            SakerIRummet.Add(new Inredning("Fåtölj", "Du undersöker den stora läderfåtöljen. Det mörka lädret " +
+"är mjukt och armstöden har blivit blanknötta av många " +
+"års användning. " +
+"När du böjer dig ner upptäcker du hörnet av ett gulnat " +
+"papper som sticker fram under ena fåtöljbenet. " +
+"Du skjuter försiktigt fåtöljen åt sidan och plockar " +
+"upp dokumentet. Överst står det: SKRIFTLIG ERINRAN. " +
+"Till: Karl Wilhelm von Krångel. " +
+"Du läser vidare: \"Med anledning av upprepade klagomål " +
+"beträffande ert uppträdande i tjänsten har det beslutats " +
+"att tilldela er en skriftlig erinran. Ert sätt att bemöta " +
+"såväl kollegor som allmänhet har vid flera tillfällen " +
+"bedömts som synnerligen olämpligt.\" " +
+"Längst ner finns en handskriven anteckning: " +
+"\"Fullständigt befängt! Jag har endast upprätthållit " +
+"ordningen!\" " +
+"Du kan inte låta bli att dra på munnen. Herr von Krångel " +
+"tycks inte alltid ha varit lika förtjust i varningar " +
+"när han själv varit mottagare. " +
+"Du lägger tillbaka dokumentet under fåtöljen och " +
+"skjuter försiktigt tillbaka den på sin plats.", false, false));
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Skjul.cs">
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Skjul : Rum
+    {
+        public Skjul() : base("Skjulet", "Du kliver in i skjulet. Det är trångt och mörkt, och doften av gammalt trä och olja fyller luften. " +
+            "Runt omkring dig står verktyg och trädgårdsredskap staplade på hyllor.")
+        {
+            VisaNamn = "i skjulet";
+            OppnaUtgangar("Vaster");
+            SakerIRummet.Add(new Klader("Gummistövlar", "Ett par gamla gummistövlar som har sett bättre dagar men de skyddar nog bra mot vatten.", Bekladnadstyp.Skydd, Kroppsdel.Fot, BekladnadsLager.Mellan, true, true, false));
+
+            SakerIRummet.Add(new Redskap(
+                "Gräsklippare",
+                "En gammal handjagare som har sett sina bästa dagar. Herr von Krångel kostar sannerligen inte på tjänstefolket några lyxredskap.",
+                arAktiv: true
+            ));
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Sovrum.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Sovrum : Rum
+    {
+        public Sovrum() : base("Sovrummet", "Du har kommit in i von Krångels privata sovrum. Sovrummet är exklusivt möblerat med inredning som ser dyrbar ut. Du lägger märke till den dyra sängen med det exklusiva nattduksbordet bredvid.")
+        {
+            VisaNamn = "i sovrummet";
+            OppnaUtgangar("Oster");
+
+SakerIRummet.Add(new Klader("Sidenkalsonger", "Det här ser ut att vara ett par riktigt exklusiva sidenkalsonger som antagligen kostar mer än du tjänar hos von Krångel.", Bekladnadstyp.Plagg, Kroppsdel.Nederdel, BekladnadsLager.Underst, false, true, false, "Du tar på dig kalsongerna.", "Du tar av dig kalsongerna."));
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Tjanarbadrum.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Tjanarbadrum : Rum
+    {
+        public Tjanarbadrum() : base("Tjänarens badrum", "Du kliver in i ett litet och bedrövligt badrum. " +
+"Luften är fuktig och luktar unket. Kaklet har en gång " +
+"varit vitt, men har numera antagit en obestämd gulgrå nyans. " +
+"En ensam glödlampa sprider ett sorgligt ljus över eländet. " +
+"I ena hörnet finns en dusch som ser ut att ha överlevt " +
+"åtminstone tre generationer tjänstefolk.")
+        {
+            VisaNamn = "i tjänarens badrum";
+            OppnaUtgangar("Norr");
+
+            SakerIRummet.Add(new Inredning("Dusch",
+                "Du granskar duschen närmare. Duschmunstycket är täckt av " +
+"kalkavlagringar och slangen har sett betydligt bättre dagar. " +
+"Mellan kakelplattorna frodas svartmöglet, och på golvet ligger " +
+"en gammal tvål som någon tycks ha glömt för flera år sedan. " +
+"En nästan tom schampoflaska står på en rostig hylla. " +
+"På blandaren sitter en handskriven lapp: " +
+"\"VARMVATTEN KOSTAR PENGAR! /H. von Krångel\"",
+                false, false));
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            var aktivaKlader = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Klader>()
+                .Where(k => k.ArAktiv)
+                .ToList();
+
+            if (aktivaKlader.Any())
+            {
+                return "\nDu tänker kliva in i duschen, men inser " +
+                       "att du fortfarande har kläder på dig. " +
+                       "Det är nog bäst att ta av sig allt först.\n";
+            }
+
+            story.ArNyduschad = true;
+
+            return "\nDu kliver försiktigt in i den gamla duschen " +
+                   "och vrider på kranen. Rören protesterar med " +
+                   "ett högljutt skramlande innan en tunn stråle " +
+                   "ljummet vatten börjar rinna.\n\n" +
+                   "Du plockar upp den gamla tvålen och tvålar " +
+                   "omsorgsfullt in kroppen. Därefter lyckas du " +
+                   "pressa ut de sista dropparna ur schampoflaskan " +
+                   "och schamponerar håret.\n\n" +
+                   "Efter en ordentlig avsköljning stänger du " +
+                   "kranen och kliver ut. Trots duschens bedrövliga " +
+                   "skick känner du dig äntligen ren och fräsch.\n\n" +
+                   "Herr von Krångel skulle förmodligen kalla " +
+                   "detta ett oacceptabelt slöseri med varmvatten.\n";
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Core/Spelare.cs">
+using Tjanaren.Modeller.Saker;
+using Tjanaren.Rooms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace Tjanaren.Core
+{
+    public class Spelare
+    {
+        public Rum NuvarandeRum { get; set; }
+
+        public Position? Position => NuvarandeRum.Plats;
+
+        public Inventory Ryggsack { get; private set; }
+
+        public string AktivtSkodon { get; set; } // Vanlig egenskap så den kan ändras!
+
+        public bool ArSkadad { get; set; }
+
+        public Spelare(Rum startRum)
+        {
+            NuvarandeRum = startRum;
+            Ryggsack = new Inventory();
+            Ryggsack.LaggTill(new Klader(
+                    "Boots",
+                    "Dina rejäla, leriga kängor.",
+                    Bekladnadstyp.Ute, Kroppsdel.Fot, BekladnadsLager.Mellan,
+                    true,  // Skyddar mot vatten
+                    true,  // Kan plockas upp
+                    false, // Inte gömda
+                    "Du snörar på dig de tunga bootsen.",
+                    "Du sparkar av dig bootsen med en lättad suck.")
+            { ArAktiv = true }); // Den här lilla måsvingen sätter egenskapen direkt!
+            AktivtSkodon = Bekladnadstyp.Ute.ToString();
+
+            Ryggsack.LaggTill(new Klader(
+                    "Byxor",
+"Ett par blåa men funktionella jeans.",
+                    Bekladnadstyp.Plagg, Kroppsdel.Nederdel, BekladnadsLager.Mellan,
+                    false,
+                    true,
+                    false,
+"Du kränger på dig jeansen.",
+                    "Du kränger av dig jeansen."
+                )
+            { ArAktiv = true });
+
+            Ryggsack.LaggTill(new Klader(
+        "T-shirt",
+"En svart t-shirt med ett slitet tryck av ett gammalt rockband.",
+        Bekladnadstyp.Plagg, Kroppsdel.Torso, BekladnadsLager.Underst,
+        false,
+        true,
+        false,
+"Du drar på dig t-shirten och känner dig genast lite mer bekväm.",
+        "Du tar av dig t-shirten och känner dig lite mer utsatt."
+    )
+            { ArAktiv = true });
+
+
+
+            ArSkadad = false;
+        }
+
+        public string AktivtSkodonNamn
+        {
+            get
+            {
+                var skodon = Ryggsack.GetAllaSaker()
+                    .OfType<Klader>()
+                    .FirstOrDefault(k => k.ArAktiv && (k.Typ == Bekladnadstyp.Inne || k.Typ == Bekladnadstyp.Ute || k.Typ == Bekladnadstyp.Skydd));
+
+                return skodon?.Namn ?? string.Empty;
+            }
+        }
+
+        public string VisaStatus(StoryState story)
+        {
+            // Vi skapar en variabel för att bygga upp status-texten
+            string statusText = "\n--- DIN STATUS ---\n";
+
+            // Hitta aktiva kläder i ryggsäcken
+            var allaKlader = Ryggsack.GetAllaSaker().OfType<Klader>().Where(k => k.ArAktiv).ToList();
+
+            statusText += "\n--- Du har följande kläder på dig ---\n";
+
+            string huvud = allaKlader.FirstOrDefault(k => k.Placering == Kroppsdel.Huvud)?.Namn ?? "inget";
+            string hander = allaKlader.FirstOrDefault(k => k.Placering == Kroppsdel.Hand)?.Namn ?? "inget";
+
+            var kroppsPlagg = allaKlader
+                .Where(k => k.Placering == Kroppsdel.Torso || k.Placering == Kroppsdel.Nederdel || k.Placering == Kroppsdel.Helakroppen)
+                .Select(k => k.Namn)
+                .ToList();
+
+            string kropp = kroppsPlagg.Count > 0 ? string.Join(", ", kroppsPlagg) : "inget";
+
+            var fotPlagg = allaKlader
+                    .Where(k => k.Placering == Kroppsdel.Fot)
+                    .Select(k => k.Namn)
+                    .ToList();
+
+            string fotter = fotPlagg.Count > 0 ? string.Join(", ", fotPlagg) : "inget (barfota)";
+
+            // Lägg till klädinfon i strängen
+            statusText += $"På huvudet: {huvud}\n";
+            statusText += $"På händerna: {hander}\n";
+            statusText += $"På kroppen: {kropp}\n";
+            statusText += $"På fötterna: {fotter}\n";
+
+            statusText += "------------------\n";
+            statusText += "\n--- Uppdragsstatus ---\n";
+            statusText += $"Laga röret: {(story.RorArLagat ? "Klart" : "Återstår")}\n";
+            statusText += $"Städa hallen: {(story.HallenArSkurad ? "Klart" : "Återstår")}\n";
+            statusText += $"Städa källaren: {(story.HeltRentIKallaren ? "Klart" : "Återstår")}\n";
+            statusText += $"Fixa trädgården: {(story.HarFixatTradgard ? "Klart" : "Återstår")}\n";
+            statusText += $"\nAntal övertramp: {story.AntalOvertramp} av 3\n";
+            return statusText;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Modeller/Saker/Redskap.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Modeller.Saker
+{
+    public class Redskap : Spelsak
+    {
+        public bool ArRen { get; set; } = true;
+
+        public Redskap(string namn, string beskrivning, bool kanPlockasUpp = true, bool arGomd = false, bool arAktiv = false, bool arRen = true)
+       : base(namn, beskrivning)
+        {
+            KanPlockasUpp = kanPlockasUpp;
+            ArGomd = arGomd;
+            ArAktiv = arAktiv;
+            ArRen = arRen;
+        }
+
+        public override string Anvand(Spelare spelare, StoryState story)
+        {
+            // Vi skiftar status: var den aktiv blir den inaktiv och tvärtom
+            ArAktiv = !ArAktiv;
+
+            if (ArAktiv)
+            {
+                return $"Du tar fram {Namn} och håller den i ett stadigt grepp.";
+            }
+            else
+            {
+                return $"Du stoppar ner {Namn} i ryggsäcken igen.";
+            }
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Kok.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Kok : Rum
+    {
+        public Kok() : base("Köket",
+            "Du kommer in i ett ljust och rymligt kök. Här doftar det av nybakat bröd och en hint av humle. " +
+            "Köksbordet står dukat vid fönstret.")
+        {
+            VisaNamn = "i köket";
+            OppnaUtgangar("Oster");
+            SakerIRummet.Add(new Livsmedel("Eriksberg", "En immande kall Eriksberg Karaktär.", Livsmedelstyp.Dryck)
+            {
+                Anvandningsmeddelande = "Kapsylen flyger med ett pys. Du tar en rejäl klunk. Skål!",
+            });
+
+            SakerIRummet.Add(new Livsmedel("Lunchbröd", "Ett nybakat bröd, perfekt för en vardagslunch.", Livsmedelstyp.Mat, true, true)
+            {
+                Anvandningsmeddelande = "Du äter upp det nybakade brödet. Mums!",
+            });
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var brod = SakerIRummet.FirstOrDefault(s => s.Namn == "Lunchbröd");
+
+            if (brod != null && brod.ArGomd)
+            {
+                brod.ArGomd = false; // Nu dyker det upp i rummets lista och JAWS ser det!
+                output += "\nDu undersöker det dukade bordet och ser bland annat ett brödfat som är täckt med en handduk.\n";
+                output += "Du lyfter på handduken och hittar lunchbröd!\n";
+            }
+            else
+            {
+                output += "\nKöket är rent och snyggt. Brödfatet står tomt på bordet.\n";
+            }
+
+            // Vi returnerar texten så att fönstret kan visa den
+            return output;
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            // Här kollar vi om spelaren har uteskor (boots)
+            if (s.AktivtSkodon == Bekladnadstyp.Ute.ToString())
+            {
+                // Visa meddelandet - JAWS fokuserar här direkt
+meddelande = "\n[SYSTEMMEDDELANDE: HYGIENKONTROLL]\n" +
+                              "En röst från en dold högtalare vid köksdörren piper:\n" +
+                              "'STOPP! Smutsiga uteskor detekterade i en zon för livsmedelshantering.'\n" +
+                              "'Vänligen byt till inneskor i hallen innan du beträder Herrskapets kök.'\n\n" +
+                              "Du kan inte gå in här med de där skorna.";
+
+                // Vi returnerar false eftersom man INTE får kliva in med uteskor
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Tjanarrum.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Tjanarrum : Rum
+    {
+        public Tjanarrum() : base("Tjänarrummet", "Du har kommit in i tjänarens rum som ligger under källartrappan. Läget speglar verkligen var finfolket anser att tjänarna hör hemma. Rummet är spartanskt inrett med en sliten tältsäng och en garderob som har sett bättre dagar. " + "En dörr leder ut till källaren men rakt fram finns också en annan dörr.")
+        {
+            VisaNamn = "i tjänarrummet";
+            OppnaUtgangar("Norr", "Soder");
+
+            SakerIRummet.Add(new Inredning(
+                "Garderob",
+                "En tung garderob i ek. Den ser ut att ha stått här sedan huset byggdes."
+                            ));
+
+            // Finkläderna som krävs för middagen
+            SakerIRummet.Add(new Klader(
+                "Skjorta",
+                "En vit, nystruken skjorta. Den ser nästan maläten ut men duger i lampskenet.",
+                Bekladnadstyp.Plagg, Kroppsdel.Torso, BekladnadsLager.Mellan,
+                false, true, true,
+                "Du knäpper skjortan hela vägen upp i halsen. Lite trångt, men prydligt.",
+                "Du knäpper upp och tar av dig skjortan."));
+
+            SakerIRummet.Add(new Klader(
+                "Finbyxor",
+                "Ett par svarta pressveckade byxor.",
+                Bekladnadstyp.Plagg, Kroppsdel.Nederdel, BekladnadsLager.Mellan,
+                false, true, true,
+                "Du drar på dig finbyxorna. Pressvecken är skarpa nog att skära smör med.",
+                "Du kliver ur finbyxorna."));
+
+            SakerIRummet.Add(new Klader(
+        "Finstrumpor",
+        "Ett par tunna, svarta strumpor. Helt utan hål vid tårna.",
+        Bekladnadstyp.Plagg, Kroppsdel.Fot, BekladnadsLager.Underst,
+        false, true, true,
+        "Du drar på dig finstrumporna. De känns betydligt lyxigare än dina vanliga.",
+        "Du tar av dig finstrumporna."));
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+
+            // Logiken som faktiskt "öppnar" garderoben och tar fram kläderna
+            var doldaSaker = SakerIRummet.Where(s => s.ArGomd).ToList();
+
+            if (doldaSaker.Any())
+            {
+                output += "\nDu öppnar garderoben. Där inne hänger dina finkläder, prydligt upphängda.\n";
+
+                foreach (var sak in doldaSaker)
+                {
+                    sak.ArGomd = false; // Nu blir de synliga och dyker upp i objektlistan!
+                }
+            }
+            else
+            {
+                // Om man redan har öppnat garderoben kan vi ge en liten bekräftelse
+                output += "\nGarderoben står öppen och du ser galgarna där dina finkläder hängde.\n";
+            }
+
+            return output;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Vardagsrum.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Vardagsrum : Rum
+    {
+        private bool luktarSvett = false;
+
+        public Vardagsrum() : base("Vardagsrummet", "Du kliver in i vardagsrummet. En stor, mjuk soffa står framför en gammal tjock-TV som står och brusar. " +
+        "Ljuset från skärmen fladdrar mot de mörka tapeterna.")
+        {
+            VisaNamn = "i vardagsrummet";
+            OppnaUtgangar("Vaster", "Oster");
+            SakerIRummet.Add(new Inredning("TV", "En gammal Philips-TV. Den visar bara myrornas krig, men ljudet är öronbedövande.", false, false));
+
+            SakerIRummet.Add(new Inredning("Soffa", "En mjuk och pösig soffa med tjocka dynor. Undrar om den gömmer på några hemligheter."));
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            if (s.AktivtSkodon == Bekladnadstyp.Ute.ToString())
+            {
+                meddelande += "\n[SYSTEMMEDDELANDE: MATTVÄKTARE 1.0 AKTIVERAD]" +
+                "När du sätter foten över den fläckfria tröskeln sprakar TV:n till med ett ljud som påminner om glas som krossas." +
+                "Den raspiga rösten ekar nu direkt från bildröret, råare än i hallen:" +
+                "\n'...MINA PERSISKA MATTOR ÄR INTE TILL FÖR DINA LERIGA SULOR!...'" +
+                $"'...UT MED DIG! TA AV DIG DINA {s.AktivtSkodonNamn.ToUpper()} OCH KOM INTE TILLBAKA FÖRRÄN DU GÅR PÅ TÅ!...'" +
+                                "\nDet flimrande ljuset från skärmen tycks jaga skuggorna mot dina fötter.";
+            }
+
+            // Vi släpper in dem så att de får ta konsekvenserna inne i rummet
+            return true;
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var rum = spelare.NuvarandeRum;
+            var tv = SakerIRummet.FirstOrDefault(s => s.Namn.Equals("TV", StringComparison.OrdinalIgnoreCase));
+
+            // Vi kollar doften (här antar jag att luktarSvett är en variabel i rummet eller storyn)
+            if (luktarSvett)
+            {
+                output += "\nDet vilar en tung, unken doft av fotsvett i rummet.\n";
+            }
+
+            if (tv != null)
+            {
+                output += "\nDu går fram till den brusande TV:n.\n";
+                output += "Genom det gråa flimret hörs en raspig röst:\n";
+
+                if (!story.HarBlivitVarnadOmRor) // Om spelaren latat sig!
+                {
+                    output += "Skärmen lyser upp i ett giftigt lila sken och volymen maxas:\n";
+                    output += "\n'...SITT INTE HÄR OCH LATA DIG!...'\n";
+                    output += "'...NER I KÄLLAREN OCH LAGA DET TRASIGA RÖRET, ANNARS JÄVLAR!...'\n";
+                    story.HarBlivitVarnadOmRor = true;
+                    return output; // Vi avbryter här precis som i din originalkod
+                }
+                else
+                {
+                    // Synkat med din Enum precis som du ville!
+                    switch (spelare.AktivtSkodon)
+                    {
+                        case var s when s == Bekladnadstyp.Ute.ToString():
+                            output += "'...smutsen från utsidan följer dina steg... det gillas inte...'\n";
+                            break;
+
+                        case var s when s == Bekladnadstyp.Inne.ToString():
+                            output += "'...mjuka steg... ett klokt val... men de räcker inte till alla... sök i källaren...'\n";
+                            break;
+
+                        case var s when s == Bekladnadstyp.Skydd.ToString():
+                            output += "'...stövlar av gummi... redo för vätan... men akta så du inte dränker minnet...'\n";
+                            break;
+
+                        default:
+                            output += "'...barfota och blöt... jag känner doften av instängda boots ända hit...'\n";
+                            break;
+                    }
+
+                    // Ingen Thread.Sleep här, vi bara lägger till texten direkt
+                    output += "\n'...bzzzzt... prata med läskamraten... bzzzzt...'\n";
+                }
+            }
+
+            return output;
+        }
+
+        public override string ReageraPaHandling(string handling)
+        {
+            string output = "";
+
+            // Vi kör ToLower för att matcha användarens kommandon smidigt
+            switch (handling.ToLower())
+            {
+                case "vadra":
+                    if (luktarSvett)
+                    {
+                        luktarSvett = false;
+                        output += "\n[KORSDRAG]\n";
+                        output += "Frisk luft strömmar in från glasverandan och sveper med sig den unkna doften ut.\n";
+                    }
+                    break;
+
+                // Vi matchar mot Enums, precis som du byggt det
+                case string h when h == $"pa_{Bekladnadstyp.Ute.ToString().ToLower()}":
+                    output += "\n[TV:N SPRAKAR TILL]\n";
+                    output += "'...smutsen från utsidan följer dina steg... det gillas inte...'\n";
+                    break;
+
+                case string h when h == $"pa_{Bekladnadstyp.Inne.ToString().ToLower()}":
+                    output += "\n[TV:N FLIMRAR TILL]\n";
+                    output += "'...mjuka steg... ett klokt val... men sök vidare...'\n";
+                    break;
+
+                case string h when h == $"av_{Bekladnadstyp.Ute.ToString().ToLower()}":
+                    luktarSvett = true;
+                    output += "\n[TV:N GER IFRÅN SIG ETT DISKRET PIP]\n";
+                    output += "'...äntligen... men aromen av instängda fötter dröjer sig kvar...'\n";
+                    output += "En lätt dimma av tveksam doft sprider sig från de varma bootsen.\n";
+                    break;
+
+                case string h when h == $"av_{Bekladnadstyp.Inne.ToString().ToLower()}":
+                    output += "\n[TV:N KNÄPPER TILL]\n";
+                    output += "Rummet känns plötsligt väldigt tyst när du tar av dig tofflorna.\n";
+                    break;
+
+                case string h when h == $"pa_{Bekladnadstyp.Skydd.ToString().ToLower()}":
+                    output += "\n[TV:N BRUSAR UPPA]\n";
+                    output += "'...gummi mot golv... du förbereder dig för djupet...'\n";
+                    break;
+            }
+
+            return output;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Glasveranda.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Glasveranda : Rum
+    {
+        public Glasveranda() : base("Glasverandan", "Du öppnar dörren mot den inbjudande glasverandan. Här ser man ett möblemang med sköna rottingstolar som passar finfolket." + "i fönstren står det välskötta blommor. Under bordet ligger det en matta där man definitivt inte får sätta smutsiga fötter.")
+        {
+            VisaNamn = "på glasverandan";
+            OppnaUtgangar("Soder", "Oster");
+
+            SakerIRummet.Add(new AllmanSak("Minneslapp",
+                "Lappen är skriven med en nästan provocerande prydlig handstil: \n" +
+                "'Till den som eventuellt har gått vilse i mitt hus: \n" +
+                "Skulle källarrören få för sig att protestera igen, vänligen konsultera läskamraten. \n" +
+                "Och kom ihåg – blommorna i hallen behöver mer än bara vatten, de vaktar även ingångar.'",
+                true)); // true betyder att den går att plocka upp om man vill
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            // Kontrollera om spelaren kommer från vardagsrummet
+            if (s.NuvarandeRum is Vardagsrum v)
+            {
+                string reaktion = v.ReageraPaHandling("vadra");
+
+                if (!string.IsNullOrWhiteSpace(reaktion))
+                {
+                    meddelande = reaktion;                   
+                }
+            }
+
+            return true;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Rum.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller;
+
+namespace Tjanaren.Rooms
+{
+    public class Rum
+    {
+        public string Namn { get; set; }
+
+        public string VisaNamn { get; set; }
+
+        public string Beskrivning { get; set; }
+
+        public bool HarBesokts { get; set; }
+
+        public bool HarUndersokts { get; set; } = false;
+
+        public virtual bool HarUnderhallsmeny => false;
+
+        public List<Spelsak> SakerIRummet { get; set; } = new List<Spelsak>();
+
+        public Position? Plats { get; set; }
+
+        public Dictionary<string, Rum> Utgangar { get; set; } = new Dictionary<string, Rum>();
+
+        public Dictionary<string, string> UtgangsMeddelanden { get; set; } = new Dictionary<string, string>();
+
+        public Rum Norr { get => HamtaUtgang("Norr")!; set => Koppla("Norr", value); }
+
+        public Rum Soder { get => HamtaUtgang("Soder")!; set => Koppla("Soder", value); }
+
+        public Rum Oster { get => HamtaUtgang("Oster")!; set => Koppla("Oster", value); }
+
+        public Rum Vaster { get => HamtaUtgang("Vaster")!; set => Koppla("Vaster", value); }
+
+        public Rum(string namn, string beskrivning, bool harundersokts = false)
+        {
+            Namn = namn;
+            VisaNamn = namn;
+            Beskrivning = beskrivning;
+            HarUndersokts = harundersokts;
+        }
+
+        public void OppnaUtgangar(params string[] riktningar)
+        {
+            foreach (var riktning in riktningar)
+            {
+                Utgangar[riktning] = null;
+            }
+        }
+
+        public string HamtaUtgangarBeskrivning()
+        {
+            if (Utgangar == null || Utgangar.Count == 0)
+            {
+                return "Det verkar inte finnas några synliga utgångar härifrån.";
+            }
+
+            // Vi mappar dina interna namn till mer naturligt språk
+            var utgangsNamn = Utgangar.Keys.Select(u => u switch
+            {
+                "Norr" => "framåt",
+                "Soder" => "bakåt",
+                "Oster" => "höger",
+                "Vaster" => "vänster",
+                "Upp" => "uppåt",
+                "Ner" => "nedåt",
+                _ => u.ToLower()
+            });
+
+            return "Tillgängliga utgångar: " + string.Join(", ", utgangsNamn) + ".";
+        }
+
+        public string? HamtaUtgangsMeddelande(string riktning)
+        {
+            if (UtgangsMeddelanden.TryGetValue(riktning, out string? meddelande))
+            {
+                return meddelande;
+            }
+            return null;
+        }
+
+        public void Koppla(string riktning, Rum nastaRum)
+        {
+            Utgangar[riktning] = nastaRum;
+        }
+
+        private Rum? HamtaUtgang(string riktning)
+        {
+            return Utgangar.TryGetValue(riktning, out var rum) ? rum : null;
+        }
+
+        public bool VisaExitMeddelande(string riktning, out string exitText)
+        {
+            exitText = ""; // Vi börjar med en tom text
+            string? meddelande = HamtaUtgangsMeddelande(riktning);
+
+            if (!string.IsNullOrEmpty(meddelande))
+            {
+                // Istället för Clear och WriteLine, sparar vi texten i vår "ut-variabel"
+                exitText = $"\n{meddelande}\n";
+
+                // Vi skippar Thread.Sleep här eftersom fönstret inte ska låsa sig
+                return true;
+            }
+
+            return false;
+        }
+
+        public string VisaBeskrivning(bool redanRensat = false)
+        {
+            // Vi skapar en variabel för att samla upp all text
+            string output = "";
+
+            // Istället för Clear() lägger vi till en tom rad om det behövs, 
+            // men i WinForms sköter fönstret oftast rensningen själv.
+            output += $"{Namn}\n";
+
+            // 1. Grundbeskrivningen av rummet
+            if (!HarBesokts)
+            {
+                // Vi skippar Thread.Sleep(300) – det behövs inte i fönstret 
+                // och skulle bara få programmet att se ut som om det "hängt sig"
+                output += $"{Beskrivning}\n";
+                output += HamtaUtgangarBeskrivning() + "\n";
+                HarBesokts = true;
+            }
+            else
+            {
+                output += $"Du är {VisaNamn}.\n";
+                output += HamtaUtgangarBeskrivning() + "\n";
+            }
+
+            // Vi anropar VisaSakerIRummet och lägger till dess text i vår output
+            output += VisaSakerIRummet();
+
+            return output;
+        }
+
+        // 2. Hitta saker som ligger framme och går att ta
+        // Vi filtrerar bort de som är gömda (ArGomd == true)
+        public string VisaSakerIRummet()
+        {
+            var synligaSaker = SakerIRummet.Where(s => s.KanPlockasUpp && !s.ArGomd).ToList();
+            string text = "";
+
+            if (synligaSaker.Count > 0)
+            {
+                // Vi lägger till en extra radbrytning i början för att få luft i fönstret
+                text += "\nHär ser du också:\n";
+                foreach (var sak in synligaSaker)
+                {
+                    text += $"{sak.Namn}\n";
+                }
+            }
+
+            return text;
+        }
+
+        public string LasLangBeskrivning()
+        {
+            // Vi byter ut Clear() mot att börja på en fräsch sträng
+            string output = $"{VisaNamn}\n";
+
+            output += $"{Beskrivning}\n";
+
+            // Vi lägger till utgångarna också, så man inte går vilse efter att ha läst
+            output += HamtaUtgangarBeskrivning() + "\n";
+
+            // Och så anropar vi den nu sträng-returnerande VisaSakerIRummet()
+            output += VisaSakerIRummet();
+
+            return output;
+        }
+
+        public virtual string UndersokRum(Spelare spelare, StoryState story)
+        {
+            // Vi returnerar bara texten istället för att köra WriteLine.
+            // Inga menyer, inga listor – bara ren text som skickas till motorn.
+            return "Det verkar inte vara något som sticker ut just nu vid en snabb anblick.";
+        }
+
+        public virtual bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            return true; // Standard: Alla får komma in!
+        }
+
+        public virtual string ReageraPaHandling(string handling)
+        {
+            // Som standard händer absolut ingenting här, 
+            // så vi returnerar en tom sträng eller ett neutralt besked.
+            return "";
+        }
+
+        // I Rum.cs
+        public virtual string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            // Vi returnerar standardtexten istället för att skriva ut den
+            return "\nDet finns inget här som behöver underhållas just nu.";
+        }
+
+        public virtual string HanteraUnderhallsval(
+    ConsoleKey val, Spelare spelare, StoryState story)
+        {
+            return "";
+        }
+
+        // Denna metod är fast och körs likadant för alla rum, 
+        // vilket gör att vi slipper rums-specifika utskällningar när vi bara vill se objekten.
+        public List<Spelsak> VisaObjektLista()
+        {
+            // Vi filtrerar bara fram det som faktiskt syns
+            return SakerIRummet.Where(s => !s.ArGomd).ToList();
+        }
+
+        // En ny hjälpmetod som ger beskrivningen av en specifik sak när man valt den i listan
+        public string UndersokValdSak(Spelsak valdSak, Spelare spelare)
+        {
+            if (valdSak == null) return "";
+
+            string output = $"--- {valdSak.Namn.ToUpper()} ---\n";
+            output += $"{valdSak.Beskrivning}\n";
+
+            if (valdSak.KanPlockasUpp && !spelare.Ryggsack.HarForemal(valdSak.Namn))
+            {
+                output += $"\n(Du kan försöka plocka upp {valdSak.Namn.ToLower()} om du vill.)";
+            }
+
+            return output;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Tvattstuga.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Tvattstuga : Rum
+    {
+        private readonly WorldMap _karta;
+
+        public Tvattstuga(WorldMap karta) : base("Tvättstugan", "Du har kommit in i en tvättstuga. Här råder det god ordning och det luktar starkt av tvättmedel.Här finns det både tvättmaskin och torktumlare.")
+        {
+            _karta = karta;
+            VisaNamn = "i tvättstugan";
+            OppnaUtgangar("Oster", "Vaster");
+
+            SakerIRummet.Add(new Inredning("Tvättmaskin", "En modern tvättmaskin som ser ut att vara i gott skick. Den är fylld med smutsiga kläder som väntar på att bli rena.", false, false));
+            SakerIRummet.Add(new Inredning("Torktumlare", "En torktumlare som matchar tvättmaskinen."));
+
+        }
+
+        public override bool HarUnderhallsmeny => true;
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            string meny = "--- UNDERHÅLL I TVÄTTSTUGAN ---\n";
+            meny += "1. Starta tvättmaskinen\n";
+
+            meny += "2. Putsa dina smutsiga boots\n";
+
+            meny += "Escape. Avbryt\n";
+            return meny;
+        }
+
+        public override string HanteraUnderhallsval(
+    ConsoleKey val,
+    Spelare spelare,
+    StoryState story)
+        {
+            var mopp = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Redskap>()
+                .FirstOrDefault(r => r.Namn == "Mopp");
+
+            if (val == ConsoleKey.D1)
+            {
+                if (story.TvattmaskinArIgang)
+                {
+                    return "Tvättmaskinen är redan igång.";
+                }
+
+                if (mopp == null)
+                    return "Du har inget som behöver tvättas.";
+
+                if (mopp.ArRen)
+                    return "Det finns ingen anledning att tvätta något som redan är rent.";
+
+                spelare.Ryggsack.GetAllaSaker().Remove(mopp);
+                story.TvattmaskinArIgang = true;
+                _ = AvslutaTvattAsync(mopp, story);
+
+                return "\nDu slänger in den skitiga moppen i tvättmaskinen, väljer program och trycker på start. [KLICK-SURRRRR]\n" +
+                       "Maskinen låser luckan och börjar snurra. Vattnet väser i rören.";
+            }
+
+            else if (val == ConsoleKey.D2)
+            {
+                if (spelare.Ryggsack.GetAllaSaker()
+                    .Any(s => s.Namn.Equals("Boots", StringComparison.OrdinalIgnoreCase)
+                              && s.ArAktiv))
+                {
+                    return "Är du så vig att du kan putsa dina boots medan du fortfarande har dem på fötterna?";
+                }
+
+                return "Du hittar en skoborste i en låda och putsar bort leran från bootsen.\n" +
+                       "De glänser nu som nya.";
+            }
+
+            else if (val == ConsoleKey.Escape)
+            {
+                return "\nDu avbryter underhållet.";
+            }
+
+            return "";
+        }
+
+        private async Task AvslutaTvattAsync(Redskap mopp, StoryState story)
+        {
+            await Task.Delay(TimeSpan.FromMinutes(2));
+
+            mopp.ArRen = true;
+
+            if (_karta.HamtaRum(new Position(-2, 1, -1))
+                is Stadskrubb stadskrubb)
+            {
+                stadskrubb.SakerIRummet.Add(mopp);
+            }
+
+            story.TvattmaskinArIgang = false;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/VonKrangelBadrum.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class VonKrangelBadrum : Rum
+    {
+        public VonKrangelBadrum() : base("Von Krångels Badrum", "Du har kommit in i von Krångels exklusiva badrum. " + "Här ser man att han gör skillnad på folk och folk. Inredningen är exklusiv med ett rejält tvättställ. Men det stora bubbelbadkaret fångar din uppmärksamhet.")
+        {
+            VisaNamn = "i Von Krångels badrum";
+            OppnaUtgangar("Soder");
+            SakerIRummet.Add(new AllmanSak("Rakhyvel", "Det här ser verkligen ut att vara en exklusiv rakhyvel", true, false, true));
+
+            SakerIRummet.Add(new Inredning ("Bubbelbadkar", "Det här ser verkligen ut att vara ett exklusivt badkar med värme och bubblor. Du känner dig frestad att prova det men vågar du ta risken med tanke på husets regler?", false, false));
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            story.HarAnvantSpabad = true;
+            story.AntalOvertramp++;
+
+            return "\nDu bestämmer dig för att unna dig ett riktigt " +
+       "lyxigt bad. Du börjar med att tappa upp vatten i " +
+       "det stora bubbelbadkaret. När badkaret är fyllt " +
+       "klär du av dig och kliver försiktigt ner i det " +
+       "varma vattnet.\n\n" +
+       "Du lutar dig tillbaka och njuter av bubblorna. " +
+       "Det här är sannerligen något helt annat än den " +
+       "gamla duschen i källaren.\n\n" +
+       "Plötsligt rycks dörren upp.\n\n" +
+       "”VAD I HELVETE ÄR DET SOM FÖRSIGGÅR HÄR?!”\n\n" +
+       "Herr von Krångel står i dörröppningen, illröd i ansiktet.\n\n" +
+       "”LIGGER DU OCH BADAR I MITT PRIVATA SPABAD?! " +
+       "HAR DU FULLSTÄNDIGT FÖRLORAT FÖRSTÅNDET?”\n\n" +
+       "”TJÄNSTEFOLK HAR ETT EGET BADRUM! DÄR FINNS EN " +
+       "FULLT FUNGERANDE DUSCH! ANVÄND DEN!”\n\n" +
+       "”OCH FÖRSVINN UR MITT BADKAR INNAN JAG LÅTER " +
+       "TÖMMA DET MED DIG KVAR I!”\n\n" +
+       "Du kliver motvilligt ur det varma spabadet medan " +
+       "Herr von Krångel fortsätter att skälla ut dig. " +
+       "Du torkar dig snabbt innan du riskerar att följa med ner i avloppet.\n";
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Tjanaren.csproj">
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Core\Rumskartacopy.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NetCoreAudio" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Ljudeffekter\DoorOpening.mp3">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
+</file>
+
+<file path="Tjanaren/Rooms/Hall.cs">
+using NetCoreAudio;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Hall : Rum
+    {
+        private readonly Player _ljudspelare = new Player();
+        public Hall() : base("Hallen",
+                    "Du kliver in i en hemtrevlig hall. Det doftar svagt av såpa och gammalt trä. " +
+        "På väggen hänger en spegel och under den står en skohylla. " +
+        "Till vänster och höger ser du dörrar och det finns en trappa mot källaren." + "Rakt fram fortsätter hallen längre in i huset.")
+        {
+            VisaNamn = "i hallen";
+            UtgangsMeddelanden.Add("Ner", "Trappan gnisslar betänkligt under din vikt för varje steg du tar neråt...");
+            OppnaUtgangar("Vaster", "Oster", "Norr", "Soder", "Ner");
+            SakerIRummet.Add(new Klader("Innetofflor", "Mjuka innetofflor för fina mattor.", Bekladnadstyp.Inne, Kroppsdel.Fot, BekladnadsLager.Mellan, false, true, true, "Du tar på dig tofflorna. Nu behöver du inte frysa om fötterna och finfolket kan inte klaga på några smutsiga skor.", "Du tar av dig tofflorna."));
+            // I Hall-konstruktorn:
+            SakerIRummet.Add(new Inredning("Spegel", "En prålig spegel med guldram. Glaset är så rent att det nästan gör ont i ögonen. " +
+                "Du ser en person som ser ut att ha sovit för lite och jobbat för mycket. En liten lortfläck på din kind lyser som en varningslampa – Herrskapet kommer få ett utbrott om de ser den."));
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+
+            if (s.NuvarandeRum is Gardsplan)
+                _ = _ljudspelare.Play(Path.Combine(AppContext.BaseDirectory, "Ljudeffekter", "DoorOpening.mp3"));
+            // Vi kollar om spelaren har boots OCH om huset inte redan skällt ut dem
+            if (s.AktivtSkodon == Bekladnadstyp.Ute.ToString() && !story.HarBlivitUtskalldHallen)
+            {                    
+                // Nu sätter vi flaggan så huset håller tyst nästa gång (men smutsen är kvar)
+
+                meddelande += "\n[SYSTEMMEDDELANDE: SMUTS-DETEKTOR AKTIVERAD]\n" +
+                    "En gäll, metallisk röst ekar från taket:\n" +
+                    "'STOPP! Obehörig smuts detekterad på Herrskapet Von Krångels parkett!'\n" +
+                    "'Noll-tolerans råder. Sanering krävs omedelbart, tjänare!'\n\n" +
+                    "Du känner hur nackhåren reser sig. Det här huset verkar ha ögon överallt.\n\n";
+                story.HarBlivitUtskalldHallen = true;
+            }
+            return true;
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var innetofflor = SakerIRummet.Find(s => s.Namn.ToLower().Contains("tofflor"));
+
+            if (!HarUndersokts)
+            {
+                // Logiken är intakt: Vi gör tofflorna synliga
+                if (innetofflor != null) innetofflor.ArGomd = false;
+
+                output += "\nDu rotar bland de få sakerna i skohyllan...\n";
+                output += "Där, längst in under en gammal tidning, hittar du ett par innetofflor!\n";
+                HarUndersokts = true;
+            }
+            else
+            {
+                output += "\nDu ser inget mer av värde i skohyllan, bara lite grus och dammråttor.\n";
+
+                // Vi kollar aktivt skodon via spelaren
+                if (spelare.AktivtSkodon.ToLower() == "ute")
+                {
+                    output += "Du ser att dina boots har lämnat leriga spår på det rena golvet. Aj då.\n";
+                }
+            }
+
+            // HÄR ÄR RÄDDNINGEN: Vi returnerar hela strängen till spelmotorn
+            return output;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Omkladningsrum.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Omkladningsrum : Rum
+    {
+        bool dorrLast = true;
+        public Omkladningsrum() : base("Omklädningsrummet", "Du har kommit in i ett omklädningsrum. Det är här arbetarna byter om. Runt väggarna finns det bänkar")
+        {
+            VisaNamn = "i omklädningsrummet";
+            OppnaUtgangar("Vaster");
+            SakerIRummet.Add(new Klader("Overall", "Det här verkar vara en skyddsoverall av något slag. Den ser ut att tåla vatten.", Bekladnadstyp.Skydd, Kroppsdel.Helakroppen, BekladnadsLager.Ytterst, true, true, false));
+            SakerIRummet.Add(new Klader(
+    "Arbetshandskar",
+    "Ett par kraftiga gummihandskar som ser ut att tåla både fukt och smuts.",
+    Bekladnadstyp.Skydd,
+    Kroppsdel.Hand,
+    BekladnadsLager.Ytterst,
+    true, // Vattentäta
+    true,
+    false
+));
+            SakerIRummet.Add(new Klader("Plasttofflor", "Ett par blå plasttofflor. De ser ut att tåla både fukt och smuts.", Bekladnadstyp.Skydd, Kroppsdel.Fot, BekladnadsLager.Mellan, true, true, false));
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            var aktivNyckel = s.Ryggsack.GetAllaSaker()
+    .OfType<AllmanSak>()
+    .FirstOrDefault(a => a.Namn == "Nyckel" && a.ArAktiv);
+
+            if (!dorrLast) return true;
+            if (aktivNyckel != null)
+            {
+                meddelande += "\nDu sticker in den rostiga nyckeln i låset. Det gnisslar till, men dörren går upp!";
+                return true;
+            }
+
+            else
+            {
+                meddelande += "Dörren är låst. Du måste ha en nyckel för att komma in.";
+                return false;
+            }
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Pannrum.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Pannrum : Rum
+    {
+        public Pannrum() : base("Pannrummet", "Du har kommit in i ett pannrum. Här står det decimeterdjupt med vatten." + "Du ser direkt att det kommer från ett läckande rör.", false)
+        {
+            VisaNamn = "i pannrummet";
+            OppnaUtgangar("Vaster");
+            SakerIRummet.Add(new AllmanSak("Rör", "Ett läckande rör. Du måste ha ett verktyg för att kunna laga det.", false, false));
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            // Vi hämtar de aktiva skyddskläderna
+            var aktivaSkydd = s.Ryggsack.GetAllaSaker()
+                .OfType<Klader>()
+                .Where(k => k.ArAktiv && k.Typ == Bekladnadstyp.Skydd)
+                .ToList();
+
+            // 1. "Naken-kontrollen"
+            if (!aktivaSkydd.Any())
+            {               
+                    meddelande += "Du kan inte gå in i pannrummet utan skyddsutrustning. " +
+                    "Det står decimeterdjupt med vatten där inne. " +
+                    "Skyddsutrustning saknas";                    
+                return false;
+            }
+
+            // 2. Switchen kollar vad som saknas
+            switch (true)
+            {
+                case bool _ when !aktivaSkydd.Any(k => k.Placering == Kroppsdel.Fot):
+                    meddelande += "Du kan inte gå in där utan skydd på fötterna, det är alldeles för blött.";                   
+                    return false;
+                case bool _ when !aktivaSkydd.Any(k => k.Placering == Kroppsdel.Helakroppen):
+                    meddelande += "Du kan inte gå in där utan skydd för hela kroppen, det är alldeles för blött.";
+                    return false;
+                case bool _ when !aktivaSkydd.Any(k => k.Placering == Kroppsdel.Hand):
+                    meddelande += "Du kan inte gå in där utan skydd på händerna, det är alldeles för blött.";
+                    return false; // Stopp direkt om något saknas
+
+                default:
+                    return true; // Allt på plats!
+            }
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+
+            if (story.RorArLagat)
+            {
+                // Den "belönande" beskrivningen
+                output += "\nLuften i pannrummet är nu klar och torr. Det lagade röret blänker svagt i ljuset.\n";
+                output += "Det sjuder hemtrevligt från pannan och värmen sprider sig i rören.\n";
+                output += "Här finns inget mer som behöver underhållas just nu.\n";
+            }
+            else
+            {
+                // Hintens beskrivning (innan lagning)
+                output += "\nDet läckande röret sprutar het ånga rätt ut i rummet.\n";
+                output += "Det är uppenbart att anläggningen är i desperat behov av **underhåll** (M).\n";
+                output += "Muttern sitter alldeles för hårt för att dras åt med bara händerna.\n";
+            }
+
+            return output;
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            string output = "";
+
+            // Om röret redan är lagat
+            if (story.RorArLagat)
+            {
+                return "\nDu ser det lagade röret. Det ser torrt och säkert ut nu.";
+            }
+
+            // Vi kollar om spelaren har en AKTIV rörtång
+            var aktivRortang = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Redskap>()
+                .FirstOrDefault(r => r.Namn == "Rörtång" && r.ArAktiv);
+
+            if (aktivRortang != null)
+            {
+                // Framgång!
+                story.RorArLagat = true;
+story.UtfordaUppgifter++;
+
+                // Vi uppdaterar rumsbeskrivningen permanent
+                Beskrivning = "Ett nu tyst och varmt pannrum. Röret är lagat och ångan har lagt sig.";
+
+                output += "\nDu placerar rörtången runt den lösa kopplingen och tar i allt vad du orkar.\n";
+                output += "Med ett metalliskt knarrande ger muttern med sig och dras åt.\n";
+                output += "Det sista pysandet dör ut. Röret är lagat!\n";
+            }
+            else
+            {
+                // Spelaren har inte rörtången aktiv
+                bool harRortangMenInaktiv = spelare.Ryggsack.GetAllaSaker().Any(s => s.Namn == "Rörtång");
+
+                if (harRortangMenInaktiv)
+                {
+                    output += "\nDet sprutar ånga från en koppling som verkar sitta helt lös.\n";
+                    output += "Du har visserligen en rörtång i ryggsäcken, men den gör ingen nytta där.\n";
+                    output += "Du behöver nog ta fram den (Gör den aktiv) om du ska kunna dra åt muttern.\n";
+                }
+                else
+                {
+                    output += "\nDet läckande röret sprutar het ånga rätt ut i rummet.\n";
+                    output += "Muttern sitter alldeles för hårt för att dras åt med fingrarna.\n";
+                    output += "Du behöver ett rejält verktyg – som en rörtång – för att få stopp på läckan.\n";
+                }
+            }
+
+            return output;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Stadskrubb.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+namespace Tjanaren.Rooms
+{
+    public class Stadskrubb : Rum
+    {
+        public Stadskrubb() : base("Städskrubb", "Du står i en liten städskrubb. Det är trångt här inne, men du kan skymta några gamla föremål som ligger huller om buller på golvet. " +
+            "Du lägger märke till en bänk med en ho där man kan fylla på vatten för att rengöra skurmopp med mera. Under bänken finns ett skåp. Det finns en dörr som leder till tvättstugan.")
+        {
+            VisaNamn = "i städskrubben";
+            OppnaUtgangar("Oster");
+            SakerIRummet.Add(new Redskap(
+                            "Hink",
+                            "En hink som antagligen ska användas vid städning.",
+arAktiv: true
+                        ));
+            SakerIRummet.Add(new Redskap(
+                            "Mopp",
+                            "En gammal mopp som ser ut att ha sett bättre dagar.",
+                            arAktiv: true
+                        ));
+            SakerIRummet.Add(new Redskap(
+                            "Sopborste",
+                            "En sopborste som ser ut att ha använts flitigt.",
+                            arAktiv: true
+                        ));
+            SakerIRummet.Add(new Redskap(
+                            "Dammsugare",
+                            "En dammsugare som kan användas för att dammsuga de fina mattorna med.",
+                            arAktiv: true
+                        ));
+            SakerIRummet.Add(new AllmanSak(
+                            "Skurmedel",
+                            "En flaska skurmedel som ska blandas ut med vatten.",
+                            argomd: true,
+                            arAktiv: true
+                        ));
+        }
+        public override bool HarUnderhallsmeny => true;
+        private bool _hinkHarVatten = false;
+
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var skurmedel = SakerIRummet.Find(s => s.Namn.ToLower().Contains("skurmedel"));
+
+            if (!HarUndersokts)
+            {
+                // Logiken är intakt: Vi gör skurmedlet synligt
+                if (skurmedel != null) skurmedel.ArGomd = false;
+
+                output += "\nDu rotar i skåpet under bänken...\n";
+                output += "Där, längst in bland en massa skräp, hittar du en flaska med skurmedel!\n";
+                HarUndersokts = true;
+            }
+            else
+            {
+                output += "\nDu ser inget mer av värde i skåpet, bara meningslöst skräp.\n";
+            }
+
+            // HÄR ÄR RÄDDNINGEN: Vi returnerar hela strängen till spelmotorn
+            return output;
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            string meny = "--- UNDERHÅLL I STÄDSKRUBBEN ---\n";
+            meny += "1. Fyll skurhinken med vatten\n";
+
+            meny += "2. Blanda skurmedel med vatten\n";
+
+            meny += "3. Skölj rent hinken\n";
+
+            meny += "Escape. Avbryt\n";
+            return meny;
+        }
+
+        public override string HanteraUnderhallsval(
+ConsoleKey val,
+Spelare spelare,
+StoryState story)
+        {
+            if (val == ConsoleKey.D1)
+            {
+                // Kontrollera att spelaren håller hinken i handen.
+                if (!spelare.Ryggsack.GetAllaSaker()
+                    .Any(s => s.Namn.Equals("Hink", StringComparison.OrdinalIgnoreCase)
+                              && s.ArAktiv))
+                {
+                    return "\nDu måste hålla hinken i handen för att kunna fylla den med vatten.";
+                }
+
+                // Kontrollera om skurvattnet redan är färdigblandat.
+                if (story.SkurvattenKlart)
+                {
+                    return "\nHinken innehåller redan färdigblandat skurvatten.";
+                }
+
+                // Kontrollera om hinken redan innehåller vatten.
+                if (_hinkHarVatten)
+                {
+                    return "\nHinken är redan fylld med vatten.";
+                }
+
+                // Fyll hinken.
+                _hinkHarVatten = true;
+
+                return "\nDu ställer hinken under kranen och fyller den med vatten.";
+            }
+
+            else if (val == ConsoleKey.D2)
+            {
+                // Kontrollera att skurvattnet inte redan är färdigblandat.
+                if (story.SkurvattenKlart)
+                {
+                    return "\nSkurvattnet är redan färdigblandat.";
+                }
+
+                // Kontrollera att hinken innehåller vatten.
+                if (!_hinkHarVatten)
+                {
+                    return "\nDu måste fylla hinken med vatten först.";
+                }
+
+                // Kontrollera att spelaren håller skurmedlet.
+                if (!spelare.Ryggsack.GetAllaSaker()
+                    .Any(s => s.Namn.Equals("Skurmedel", StringComparison.OrdinalIgnoreCase)
+                              && s.ArAktiv))
+                {
+                    return "\nDu måste ha skurmedlet i handen för att kunna blanda skurvattnet.";
+                }
+
+                // Blanda skurvattnet.
+                story.SkurvattenKlart = true;
+
+                return "\nDu häller skurmedlet i hinken och rör om. Skurvattnet är nu färdigt att användas.";
+            }
+
+            else if (val == ConsoleKey.D3)
+            {
+                // Kontrollera att spelaren håller hinken.
+                if (!spelare.Ryggsack.GetAllaSaker()
+                    .Any(s => s.Namn.Equals("Hink", StringComparison.OrdinalIgnoreCase)
+                              && s.ArAktiv))
+                {
+                    return "\nDu måste hålla hinken i handen för att kunna skölja den.";
+                }
+
+                // Kontrollera om hinken redan är tom.
+                if (!_hinkHarVatten && !story.SkurvattenKlart)
+                {
+                    return "\nHinken är redan tom och behöver inte sköljas.";
+                }
+
+                // Töm och skölj hinken.
+                _hinkHarVatten = false;
+                story.SkurvattenKlart = false;
+
+                return "\nDu tömmer hinken i hon och sköljer den noggrant med rent vatten. Hinken är nu ren och tom.";
+            }
+
+            else if (val == ConsoleKey.Escape)
+            {
+                return "\nDu avbryter underhållet.";
+            }
+
+            return "";
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/InreHall.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class InreHall : Rum
+    {
+        private readonly WorldMap _karta;
+        public InreHall(WorldMap karta) : base("Hallen", "Du fortsätter längre in i hallen. Golvet här täcks av en tjock, ljus och extremt mjuk heltäckningsmatta " +
+            "som verkar suga upp allt ljud. Till vänster hörs det dämpade ljudet från en TV – det måste vara vardagsrummet. " + "Till höger ser du en stängd dörr av snidad ek. Antagligen leder den till ett privat rum. " + "Längre in i hallen finns en trappa som leder till övervåningen.")
+        {
+            _karta = karta;
+            VisaNamn = "i hallen";
+            OppnaUtgangar("Soder", "Vaster", "Oster", "Upp");
+
+            SakerIRummet.Add(new AllmanSak("Nyckel", "En rostig gammal nyckel. Undrar var den leder.", true, true)
+            { ArAktiv = true });
+            SakerIRummet.Add(new Inredning("Ekdörr", "Du undersöker den snidade ekdörren. Förutom det gedigna mässingshandtaget upptäcker du ett kraftigt lås. Du låter fingrarna följa de omsorgsfullt utskurna mönstren i träet.\r\n\r\nPlötsligt hörs en barsk röst från andra sidan dörren:\r\n\r\n\"Vem är det som står och tafsar på min dörr?! Har tjänstefolket verkligen inget bättre för sig?\"", false, false));
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            // Vi skapar vår textbehållare
+            string output = "";
+            if (story.HallenArSkurad)
+            {
+                return "\nDu ser dig omkring i den välstädade hallen. " +
+                       "Den ljusa heltäckningsmattan är nu ren och fri från smutsiga fotspår.\n";
+            }
+
+            // Vi hämtar bas-beskrivningen om du vill ha med den (valfritt)
+            // output += base.UndersokRum(spelare, story) + "\n";
+
+            var nyckel = SakerIRummet.Find(s => s.Namn.ToLower().Contains("nyckel"));
+
+            // Logik för att hitta nyckeln barfota
+            if (string.IsNullOrEmpty(spelare.AktivtSkodonNamn) && !HarUndersokts)
+            {
+                output += "\nDen mjuka mattan kittlar skönt mellan dina bara tår. Plötsligt känner du något hårt.\n";
+                output += "Du lyfter på mattkanten och hittar en rostig nyckel!\n";
+
+                if (nyckel != null) nyckel.ArGomd = false;
+                story.HarNyckel = true;
+                HarUndersokts = true;
+
+                return output; // Vi returnerar direkt här, precis som din gamla kod gjorde
+            }
+
+            // Switch-satsen för olika skodon
+            // Vi kollar mot AktivtSkodonNamn eller typen
+            switch (spelare.AktivtSkodon.ToLower())
+            {
+                case "ute":
+                    output += "\n[VARNING]\n";
+                    output += $"Mörka lerfläckar från dina {spelare.AktivtSkodonNamn} breder ut sig på den ljusa mattan.\n";
+                    output += "En röst viskar strängt: 'Vissa skor hör hemma på bron, inte på finmattan...'\n";
+                    break;
+
+                case "inne":
+                    output += $"\nDina {spelare.AktivtSkodonNamn} glider ljudlöst över den mjuka mattan.\n";
+                    output += $"Du förnimmer något under foten men sulorna på dina {spelare.AktivtSkodonNamn} är för tjocka för att du ska kunna veta vad det är.\n";
+                    break;
+
+                default: // Täcker in både barfota och annat
+                    output += "\nDen mjuka mattan kittlar skönt mellan dina bara tår.\n";
+                    break;
+            }
+
+            return output;
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            var mopp = spelare.Ryggsack.GetAllaSaker()
+     .OfType<Redskap>()
+     .FirstOrDefault(r => r.Namn == "Mopp" && r.ArAktiv);
+
+            var dammsugare = spelare.Ryggsack.GetAllaSaker()
+.OfType<Redskap>()
+.FirstOrDefault(r => r.Namn == "Dammsugare" && r.ArAktiv);
+
+            var hink = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Redskap>()
+                .FirstOrDefault(r => r.Namn == "Hink" && r.ArAktiv);
+
+            var vattentaligaSkor = spelare.Ryggsack.GetAllaSaker()
+    .OfType<Klader>()
+    .FirstOrDefault(k => k.ArAktiv && k.SkyddarMotVatten);
+
+            switch (true)
+            {
+                case true when story.HallenArSkurad:
+                    return "\nDu ser dig omkring i den skurade hallen. Det är inte värt att smutsa ner mattan.";
+
+                case true when !story.SkurvattenKlart:
+                    return "\nDu ser dig omkring. Det här kräver en ordentlig rengöring, men du har ännu inte gjort alla förberedelser.";
+
+                case true when vattentaligaSkor == null:
+                    return "\nDu behöver lämpliga skor som tål vatten för det här uppdraget.";
+
+                case true when hink == null:
+                    return "\nDu behöver något att ha rengöringsvattnet i. Se också till att ha utrustningen framme när du börjar.";
+
+                case true when mopp == null:
+                    return "\nDet här golvet blir inte rent av sig självt. Du behöver något lämpligt att rengöra det med, och du måste ha det framme.";
+
+                case true when dammsugare == null:
+                    return "\nDet här golvet blir inte rent av sig självt. Du behöver något lämpligt att rengöra det med, och du måste ha det framme.";
+
+                default:
+                    story.HallenArSkurad = true;
+                    story.UtfordaUppgifter++;
+                    mopp.ArRen = false;
+                    if (_karta.HamtaRum(new Position(-2, 1, -1))
+                        is Stadskrubb stadskrubb)
+                    {
+                        spelare.NuvarandeRum = stadskrubb;
+                        spelare.Ryggsack.GetAllaSaker().Remove(dammsugare);
+                        stadskrubb.SakerIRummet.Add(dammsugare);
+                    }
+                    return "\nDu tar itu med det omfattande städarbetet. " +
+                        "Du börjar med att dammsuga hela hallen noga. Sedan tar du itu med att skura hallen. " +
+                        "Det smutsiga vattnet skvalpar medan du arbetar dig fram över hallgolvet.\n" +
+                           "Efter ett rejält arbetspass är hallen  äntligen helt ren.\n" +
+                           "Du betraktar resultatet med tillfredsställelse. " +
+                            "Moppen däremot har sett betydligt bättre dagar. " +
+                           "Med en lättad suck släpar du ner redskapen till städskrubben.\n\n" +
+                           spelare.NuvarandeRum.VisaBeskrivning();
+
+            }
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Core/Rumskarta.cs">
+using Tjanaren.Rooms;
+
+namespace Tjanaren.Core
+{
+    public class Rumskarta
+    {
+        public WorldMap Karta { get; private set; }
+
+        public StoryState Story { get; private set; }
+
+        public Rumskarta()
+        {
+            Karta = new WorldMap();
+            Story = new StoryState();
+        }
+
+        public static Rum SkapaVarlden(WorldMap karta, StoryState story)
+        {
+            // Utomhus
+            Gardsplan gardsplan = new Gardsplan();
+            gardsplan.Plats = new Position(0, 0, 0);
+            karta.LaggTillRum(gardsplan.Plats, gardsplan);
+
+            Skjul skjul = new Skjul();
+            skjul.Plats = new Position(1, 0, 0);
+            karta.LaggTillRum(skjul.Plats, skjul);
+
+            Tradgard tradgard = new Tradgard();
+            tradgard.Plats = new Position(-2, 1, 0);
+            karta.LaggTillRum(tradgard.Plats, tradgard);
+            gardsplan.Koppla("Vaster", tradgard); // Pil Vänster på gården -> Trädgården
+            tradgard.Koppla("Soder", gardsplan);  // Pil Höger i trädgården -> Gården
+
+            // Entré
+            Hall hall = new Hall();
+            hall.Plats = new Position(0, 1, 0);
+            karta.LaggTillRum(hall.Plats, hall);
+
+            Kok kok = new Kok();
+            kok.Plats = new Position(-1, 1, 0);
+            karta.LaggTillRum(kok.Plats, kok);
+
+            Omkladningsrum omkladningsrum = new Omkladningsrum();
+            omkladningsrum.Plats = new Position(1, 1, 0);
+            karta.LaggTillRum(omkladningsrum.Plats, omkladningsrum);
+
+            // Inre regionen
+            Glasveranda glasveranda = new Glasveranda();
+            glasveranda.Plats = new Position(-2, 2, 0);
+            karta.LaggTillRum(glasveranda.Plats, glasveranda);
+
+            Herrum herrum = new Herrum();
+            herrum.Plats = new Position(1, 2, 0);          
+            karta.LaggTillRum   (herrum.Plats, herrum);
+
+            InreHall hall2 = new InreHall(karta);
+            hall2.Plats = new Position(0, 2, 0);
+            karta.LaggTillRum(hall2.Plats, hall2);
+
+            Vardagsrum vardagsrum = new Vardagsrum();
+            vardagsrum.Plats = new Position(-1, 2, 0);
+            karta.LaggTillRum(vardagsrum.Plats, vardagsrum);
+
+            // Källare
+            Kallare kallare = new Kallare();
+            kallare.Plats = new Position(0, 1, -1);
+            karta.LaggTillRum(kallare.Plats, kallare);
+
+            Matkallare matkallare = new Matkallare();
+            matkallare.Plats = new Position(0, 2, -1);
+            karta.LaggTillRum(matkallare.Plats, matkallare);
+
+            Pannrum pannrum = new Pannrum();
+            pannrum.Plats = new Position(1, 1, -1);
+            karta.LaggTillRum(pannrum.Plats, pannrum);
+
+            Tjanarbadrum tjanarbadrum = new Tjanarbadrum();
+            tjanarbadrum.Plats = new Position(0, -1, -1);
+            karta.LaggTillRum(tjanarbadrum.Plats, tjanarbadrum);
+
+            Tjanarrum tjanarrum = new Tjanarrum();
+            tjanarrum.Plats = new Position(0, 0, -1);
+            karta.LaggTillRum(tjanarrum.Plats, tjanarrum);
+
+            Tvattstuga tvattstuga = new Tvattstuga(karta);
+            tvattstuga.Plats = new Position(-1, 1, -1);
+            karta.LaggTillRum(tvattstuga.Plats, tvattstuga);
+
+            Stadskrubb stadskrubb = new Stadskrubb();
+            stadskrubb.Plats = new Position(-2, 1, -1);
+            karta.LaggTillRum(stadskrubb.Plats, stadskrubb);
+
+            // Övre våningen
+            Bibliotek bibliotek = new Bibliotek();
+                        bibliotek.Plats = new Position(1, 2, 1);
+            karta.LaggTillRum(bibliotek.Plats, bibliotek);
+
+            OvreHall ovreHall = new OvreHall();
+            ovreHall.Plats = new Position(0, 2, 1);
+            karta.LaggTillRum(ovreHall.Plats, ovreHall);
+
+            Sovrum sovrum = new Sovrum();   
+            sovrum.Plats = new Position(-1, 2, 1);
+            karta.LaggTillRum(sovrum.Plats, sovrum);
+
+            VonKrangelBadrum vonKrangelBadrum = new VonKrangelBadrum();
+            vonKrangelBadrum.Plats = new Position(0, 3, 1);
+            karta.LaggTillRum(vonKrangelBadrum.Plats, vonKrangelBadrum);
+
+            return gardsplan;
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Core/StoryState.cs">
+namespace Tjanaren.Core
+{
+    public class StoryState
+    {
+        // Uppgifter och framsteg i spelet
+
+        public bool RorArLagat { get; set; } = false;
+
+        public bool HeltRentIKallaren { get; set; } = false;
+
+        public bool HallenArSkurad { get; set; } = false;
+
+        public bool HarFixatTradgard { get; set; } = false;
+
+        public int UtfordaUppgifter { get; set; } = 0;
+
+        // Statusflaggor
+
+        public bool HarHittatRortang { get; set; } = false;
+
+        public bool TvattmaskinArIgang { get; set; }
+
+        public bool SkurvattenKlart { get; set; } = false;
+
+        public bool HarNyckel { get; set; } = false;
+
+        // Handlingar och framsteg
+
+        public int AntalOvertramp { get; set; } = 0; // 3 = Hejdå!
+
+        public bool ArNyduschad { get; set; } = false;
+
+        public bool HarAnvantSpabad { get; set; } = false;
+
+        public bool TagitRakhyvel { get; set; } = false;
+
+        public bool HarBlivitVarnadOmRor { get; set; } = false;
+
+        public bool HarBlivitUtskalldHallen { get; set; } = false;
+
+        // Övriga flaggor
+
+        public bool HarAtitBrod { get; set; } = false;
+
+        public bool HarDruckitSprit { get; set; } = false;
+
+        public bool StinkandeHall { get; set; } = false;
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Tradgard.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Tradgard : Rum
+    {
+        public Tradgard() : base("Trädgården",
+            "Du kliver ut i den vildvuxna trädgården. Gräset är högt och fuktigt, " +
+            "och doften av våt jord är stark. Här och var ser man spår av gamla odlingar. Åt sydost skymtar man en grind mot gården.")
+        {
+            VisaNamn = "i trädgården";
+            UtgangsMeddelanden.Add("Soder", "Du följer husväggen söderut och kommer in på en stig som leder fram till grinden.");
+            OppnaUtgangar("Soder", "Norr");
+            SakerIRummet.Add(new Redskap("Rörtång", "En tung och lite rostig rörtång. Perfekt för trilskande rör.", true, true));
+        }
+
+        private bool fixatRabatt = false;
+        private bool klipptGras = false;
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var rortang = SakerIRummet.FirstOrDefault(s => s.Namn == "Rörtång");
+
+            if (rortang != null && rortang.ArGomd)
+            {
+                // Vi kollar om spelaren har en AKTIV spade
+                var aktivSpade = spelare.Ryggsack.GetAllaSaker()
+                    .OfType<Redskap>()
+                    .FirstOrDefault(r => r.Namn == "Spade" && r.ArAktiv);
+
+                if (aktivSpade != null)
+                {
+                    rortang.ArGomd = false;
+                    story.HarHittatRortang = true;
+                    output += "\nDu greppar tag i spaden och sätter bladet i den mjuka jorden.\n";
+                    output += "Klonk! Spaden träffar något hårt. Du drar upp en rostig rörtång!\n";
+                    output += "\n" + ReageraPaHandling("gravt_i_rabatten");
+                }
+                else
+                {
+                    // Vi ger olika ledtrådar beroende på om spaden finns i säcken eller inte
+                    bool harSpadeMenInaktiv = spelare.Ryggsack.GetAllaSaker().Any(s => s.Namn == "Spade");
+
+                    if (harSpadeMenInaktiv)
+                    {
+                        output += "\nDet ser ut som att någon har grävt här tidigare. Markytan är lös.\n";
+                        output += "Du provar att krafsa lite med fingrarna, men det är lönlöst.\n";
+                        output += "Du behöver nog ta fram ett riktigt redskap om du ska komma någon vart.\n";
+                    }
+                    else
+                    {
+                        output += "\nDu rotar runt i gräset. Marken känns mjuk och uppbökad på ett ställe.\n";
+                        output += "Det verkar finnas något här under, men du behöver nog ett verktyg för att få upp det.\n";
+                    }
+                }
+            }
+            else
+            {
+                output += "\nDu ser inget annat än blött gräs och lera här ute.\n";
+            }
+
+            return output;
+        }
+
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            // Vi matchar mot Enum-namnen
+            switch (s.AktivtSkodon)
+            {
+                case var skodon when skodon == Bekladnadstyp.Inne.ToString():
+                    meddelande += "[EN STRÄNG RÖST FRÅN VERANDAN]\n\n" +
+                        $"'Men vad sysslar du med?! Gå inte ut här och skita ner dina {s.AktivtSkodonNamn}!'\n" +
+                        "'Visa lite hyfs och byt om till något som tål lera innan du sätter din fot på gräsmattan.'";
+                    return false;
+
+                case var skodon when skodon == Bekladnadstyp.Ute.ToString():
+                    meddelande += $"Det klafsar till när dina {s.AktivtSkodonNamn} möter den mjuka jorden.\n" +
+                                            "Du ser hur sulorna omedelbart täcks av lera.";
+                    return true;
+
+                case var skodon when skodon == Bekladnadstyp.Skydd.ToString():
+                    meddelande += $"Dina {s.AktivtSkodonNamn} klafsar tryggt i leran. Det här är deras rätta element.";
+                    return true;
+
+                default:
+                    meddelande += "Du kliver ut barfota i det våta gräset. Det är kallt och klibbigt.";
+                    return true;
+            }
+        }
+
+        public override string ReageraPaHandling(string handling)
+        {
+            string output = "";
+
+            switch (handling.ToLower())
+            {
+                case "gravt_i_rabatten":
+                    output = "Plötsligt hörs herr von Krångels ursinniga röst från glasverandan!\n\n" +
+                             "\"VAD I HELA HELVETE TAR DU DIG TILL MED?! " +
+                             "DU UNDERSTÅR DIG VÄL INTE ATT GRÄVA I MIN FINA TRÄDGÅRD! " +
+                             "NU ÄR DU SÅ GOD OCH ÅTERSTÄLLER DET DÄR, " +
+                             "OCH NÄR DU ÄNDÅ ÄR IGÅNG KAN DU KLIPPA GRÄSET OCKSÅ!\"";
+                    break;
+
+                case "klipper_graset":
+                    output = "Plötsligt hörs herr von Krångels irriterade röst från glasverandan!\n\n" +
+                             "\"VAD I HELA FRIDENS NAMN ÄR DET FÖR ETT FÖRSKRÄCKLIGT OVÄSEN?! " +
+                             "MÅSTE DU FÖRA ETT SÅDANT HERRANS LIV NÄR DU ARBETAR?!\"\n\n" +
+                             "Du låtsas inte höra honom utan fortsätter envist att kämpa med den gnisslande handjagaren.";
+                    break;
+            }
+
+            return output;
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            if (story.HarFixatTradgard)
+            {
+                return "Trädgården är redan iordningställd. " +
+                       "Här finns inget mer att göra.";
+            }
+
+            string output = "";
+
+            var redskap = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Redskap>();
+
+            bool harSpade = redskap.Any(r =>
+                r.Namn == "Spade" && r.ArAktiv);
+
+            bool harGrasklippare = redskap.Any(r =>
+                r.Namn == "Gräsklippare" && r.ArAktiv);
+
+            switch (harSpade, harGrasklippare)
+            {
+                case (false, false):
+                    output += "Du ser dig omkring i trädgården. " +
+                              "Rabatten behöver återställas och " +
+                              "gräsmattan klippas, men du har inga " +
+                              "lämpliga redskap framtagna.\n";
+                    break;
+
+                case (true, false):
+                    if (!fixatRabatt)
+                    {
+                        output += "Med största motvilja börjar du " +
+                                  "återställa rabatten. Du skyfflar " +
+                                  "tillbaka jorden med spaden och " +
+                                  "försöker få allt att se ut som tidigare.\n\n" +
+                                  "När du äntligen är färdig betraktar " +
+                                  "du resultatet. Kanske är det bäst " +
+                                  "att vattna också, tänker du.\n\n" +
+                                  "Du får syn på en vattenkanna bredvid " +
+                                  "rabatten och ger den återställda " +
+                                  "jorden en ordentlig skvätt vatten.\n";
+
+                        fixatRabatt = true;
+                    }
+                    else
+                    {
+                        output += "Rabatten är redan återställd.\n";
+                    }
+
+                    if (!klipptGras)
+                    {
+                        output += "\nGräsmattan behöver fortfarande klippas.\n";
+                    }
+                    break;
+
+                case (false, true):
+                    if (!klipptGras)
+                    {
+                        output += "Du börjar klippa gräset med den " +
+                                  "gamla handjagaren som gnisslar och " +
+                                  "väsnas så det ekar över hela kvarteret. " +
+                                  "Du pustar och stånkar över åbäket.\n\n";
+
+                        output += ReageraPaHandling("klipper_graset");
+
+                        output += "\n\nEfter ett rejält slit är du " +
+                                  "äntligen färdig.\n\n" +
+                                  "När du betraktar resultatet upptäcker " +
+                                  "du att gräset längs kanterna fortfarande " +
+                                  "är för långt. Du hittar en gammal sax " +
+                                  "och sätter dig på knä för att omsorgsfullt " +
+                                  "klippa de sista stråna.\n\n" +
+                                  "Till slut reser du dig med värkande rygg " +
+                                  "och betraktar ditt arbete. Inte ens " +
+                                  "herr von Krångel borde kunna hitta " +
+                                  "något att klaga på.\n\n" +
+                                  "Men man vet förstås aldrig.\n";
+
+                        klipptGras = true;
+                    }
+                    else
+                    {
+                        output += "Gräsmattan är redan klippt.\n";
+                    }
+
+                    if (!fixatRabatt)
+                    {
+                        output += "\nRabatten behöver fortfarande återställas.\n";
+                    }
+                    break;
+
+                case (true, true):
+                    if (!fixatRabatt)
+                    {
+                        output += "Med största motvilja återställer du " +
+                                  "rabatten med spaden. Du skyfflar " +
+                                  "tillbaka jorden och försöker få allt " +
+                                  "att se ut som tidigare.\n\n" +
+                                  "När du är färdig upptäcker du en " +
+                                  "vattenkanna bredvid rabatten och " +
+                                  "ger jorden en ordentlig skvätt vatten.\n\n";
+
+                        fixatRabatt = true;
+                    }
+
+                    if (!klipptGras)
+                    {
+                        output += "Du börjar klippa gräset med den " +
+                                  "gamla handjagaren. Den gnisslar och " +
+                                  "väsnas så det ekar över hela kvarteret. " +
+                                  "Du pustar och stånkar över åbäket.\n\n";
+
+                        output += ReageraPaHandling("klipper_graset");
+
+                        output += "\n\nDu låter inte von Krångels " +
+                                  "klagomål hindra arbetet. Efter ett " +
+                                  "rejält slit är gräsmattan klippt.\n\n" +
+                                  "Du upptäcker att gräset längs kanterna " +
+                                  "fortfarande är för långt och hittar " +
+                                  "en gammal sax. På knä klipper du " +
+                                  "omsorgsfullt de sista stråna.\n\n" +
+                                  "Till slut reser du dig med värkande " +
+                                  "rygg. Inte ens herr von Krångel " +
+                                  "borde kunna klaga på resultatet.\n\n" +
+                                  "Men man vet förstås aldrig.\n";
+
+                        klipptGras = true;
+                    }
+                    break;
+            }
+
+            if (fixatRabatt && klipptGras)
+            {
+                story.HarFixatTradgard = true;
+                story.UtfordaUppgifter++;
+                output += "\nÄntligen! Både rabatten och gräsmattan " +
+                          "är iordningställda. Trädgårdsarbetet är klart!\n";
+            }
+
+            return output;
+        }
+
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Bibliotek.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class Bibliotek : Rum
+    {
+        private int Tjuvlyssnat = 0;
+        private bool TelefonLast = false;
+
+        public Bibliotek() : base("Biblioteket", "Du har kommit in i husets pampiga bibliotek. Väggarna täcks av bokhyllor från golv till tak. I mitten finns ett bord där man kan sitta och läsa. Mitt på bordet står en telefon som fångar din uppmärksamhet.")
+        {
+            VisaNamn = "i biblioteket";
+            OppnaUtgangar("Vaster");
+            SakerIRummet.Add(new Inredning("Telefon", "En telefon av äldre modell. Du känner dig frestad att lyfta på luren och se om den fungerar."));
+        }
+        
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            string meddelande = "\nDu lyfter på luren och i stället för " +
+                    "en kopplingston hör du till din förvåning " +
+                    "herr von Krångels röst. Han verkar sitta " +
+                    "och prata med någon i telefon.\n\n";
+            if (TelefonLast == true)
+                return  meddelande += "Du har redan fått en prick i protokollet. Det är nog inte värt att tjuvlyssna fler gånger.";
+
+            Random rnd = new Random();
+            var samtalsOrdning = Enumerable.Range(0, 8)
+                .OrderBy(x => rnd.Next())
+                .Take(8)
+                .ToList();
+            foreach (int samtal in samtalsOrdning)
+            {
+
+                switch (samtal)
+            {
+                case 0 when story.UtfordaUppgifter == 0:                   
+                        meddelande += "”Jag vet inte vad jag har anställt " +
+                                      "för folk! Tjänaren har varit anställd " +
+                                      "i flera dagar och inte presterat ett " +
+                                      "jävla dugg!”";
+                    break;
+
+                case 1 when story.HarFixatTradgard == true:
+                    Tjuvlyssnat++;
+                        if (Tjuvlyssnat == 3)
+                        {
+                            TelefonLast = true;
+                            story.AntalOvertramp++;
+
+                            return meddelande += "\n\nPlötsligt hör du steg bakom dig. " +
+                                "Herr von Krångel har smugit sig fram " +
+                                "med sin trådlösa telefon och ertappar dig!\n\n" +
+                                "”JAG HOPPAS VERKLIGEN ATT DU HAR EN BRA FÖRKLARING! " +
+                                "DET HÄR ÄR ETT ALLVARLIGT ÖVERTRAMP! " +
+                                "Jag tänker anteckna det här i protokollet. " +
+                                "Du får en prick för ditt tilltag, och jag förväntar mig " +
+                                "att det inte upprepas!”";
+                        }
+                        return meddelande +=
+                        "”Du skulle ha hört vilket förskräckligt oväsen " +
+                        "det var från trädgården när tjänaren klippte gräset!”\n\n" +
+                        "”Jaså, har du fortfarande kvar den gamla handjagaren? " +
+                        "Du borde väl ha bytt ut den för länge sedan.”\n\n" +
+                        "”EN NY?! Den gamla fungerar alldeles utmärkt!”\n\n" +
+                        "”Det är kanske inte tjänaren det är fel på?”\n\n" +
+                        "”JAG RINGDE INTE FÖR ATT FÅ EN FÖRELÄSNING OM " +
+                        "MIN GRÄSKLIPPARE!”\n\n" +
+                        "Du kokar av ilska men till slut utbrister du:\n\n" +
+                        "”DIN JÄVLA SNÅLJÅP!\n\n”" + "Det blir dödstyst i luren.\n\n" +
+                                 "HALLÅ?! VEM ÄR DET DÄR?! " +
+                                 "ÄR DET DU?! STÅR DU OCH TJUVLYSSNAR PÅ " +
+                                 "MINA PRIVATA TELEFONSAMTAL?! HAR DU INGET " +
+                                 "ARBETE ATT UTFÖRA?!";
+
+                    case 2 when story.HarDruckitSprit == true:
+                    meddelande += "”Jag tror att jag har anställt en alkoholist. Här om dagen tog jag tjänaren på bar gärning med att dricka av min finaste whisky!”";
+                    break;
+
+                case 3 when story.HallenArSkurad == false:
+                    meddelande += "”Tjänarna tror tydligen, trots upprepade tillsägelser, att de kan klampa runt hur som helst med sina skitiga skor! Den jag har anställt nu klampade rakt in på den fina mattan i inre hallen, men inte ens efter det har han bemödat sig med att städa upp efter sig!”";
+                    break;
+
+                    case 4 when story.StinkandeHall == true:
+                    meddelande += "”Nu har tjänaren visat att han har riktigt dåligt omdöme. Häromdagen kände jag att övre hallen stank som värsta ostfabriken! När jag kom upp upptäckte jag att tjänaren hade den dåliga smaken att knalla omkring där barfota och fläcka ner min fina matta!”";
+                    break;
+
+                    case 5 when story.HarAnvantSpabad && story.TagitRakhyvel == true:
+                    meddelande += "”Jag vet inte vad jag ska ta mig till med den här tjänaren. Det verkar inte finnas några gränser för vad han tar sig till! Häromdagen ertappade jag honom med att ligga och slappa i mitt spabad. Och som om inte det vore nog hade han mage att ta min exklusiva rakhyvel och använda den också!”";
+                    break;
+
+                    case 6 when story.HarAnvantSpabad == true:
+                    meddelande += "”Häromdagen ertappade jag tjänaren med att ligga och slappa i mitt fina spabad. Med tanke på hur han sköter sin hygien vill jag inte ens tänka på vilket jobb jag får med att sanera det! Jag hotade med att låta honom följa med vattnet ner i avloppet!” " + "”Men min vän, hur tänker du egentligen? Hur ska tjänaren kunna duscha och sköta sin hygien om han inte ens får använda spabadet?” " + "”Det finns faktiskt en dusch i källaren som han kan använda!”" + "”Den där gamla sunkiga duschen? Jag förstår om du inte får behålla din personal!”";
+                    break;
+
+                    case 7 when story.TagitRakhyvel == true:
+                    meddelande += "”Jag börjar verkligen undra vad det är för en tjänare jag har anställt! Häromdagen upptäckte jag att han hade tagit min exklusiva rakhyvel och använt den! Man kan tydligen inte ens lämna sina personliga tillhörigheter obevakade i det här huset!”";
+                    break;
+
+                    default:
+                        continue;
+            }
+
+            Tjuvlyssnat++;
+
+                if (Tjuvlyssnat == 3)
+                {
+                    TelefonLast = true;
+                    story.AntalOvertramp++;
+
+                    return meddelande += "\n\nPlötsligt hör du steg bakom dig. " +
+                        "Herr von Krångel har smugit sig fram " +
+                        "med sin trådlösa telefon och ertappar dig!\n\n" +
+                        "”JAG HOPPAS VERKLIGEN ATT DU HAR EN BRA FÖRKLARING! " +
+                        "DET HÄR ÄR ETT ALLVARLIGT ÖVERTRAMP! " +
+                        "Jag tänker anteckna det här i protokollet. " +
+                        "Du får en prick för ditt tilltag, och jag förväntar mig " +
+                        "att det inte upprepas!”";
+                }
+                return meddelande;
+            }
+            return meddelande += "\n\nDu försöker hålla tillbaka, men plötsligt " +
+                                 "undslipper dig en kraftig hostning.\n\n" +
+                                 "Det blir dödstyst i luren.\n\n" +
+                                 "HALLÅ?! VEM ÄR DET DÄR?! " +
+                                 "ÄR DET DU?! STÅR DU OCH TJUVLYSSNAR PÅ " +
+                                 "MINA PRIVATA TELEFONSAMTAL?! HAR DU INGET " +
+                                 "ARBETE ATT UTFÖRA?!";
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/OvreHall.cs">
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren.Rooms
+{
+    public class OvreHall : Rum
+    {
+        public OvreHall() : base("Övre hallen", "Du har kommit upp i den övre hallen. Här har det uppenbarligen inte snålats på kostnaderna. Golvet täcks av en tjock, exklusiv matta och på väggarna hänger dyrbara tavlor. Här finns tre dörrar som leder till husets övriga rum.")
+        {
+            VisaNamn = "i övre hallen";
+            OppnaUtgangar("Ner", "Vaster", "Oster", "Norr");
+        }
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+
+            switch (s.NuvarandeRum)
+            {
+                case InreHall _:
+                    switch (s.AktivtSkodon)
+                    {
+                        case var skodon when skodon == Bekladnadstyp.Ute.ToString():
+                            meddelande += "Du klampar upp för trappan. Du hinner precis upp för den då en röst från en högtalare vrålar: ”VAD HAR DU HÄR UPPE ATT GÖRA?! Det här är ingen plats för tjänstefolket!”\n";
+                            return false;
+
+                        case var skodon when !s.Ryggsack.GetAllaSaker()
+    .OfType<Klader>()
+    .Any(k => k.ArAktiv && k.Placering == Kroppsdel.Fot):
+                            meddelande += "Du tassar upp för trappan och hinner precis sätta fötterna på övervåningen när du hör ett vrål: ”Men herregud! Tänker du verkligen gå omkring barfota på min exklusiva matta? Dina svettiga fötter lämnar ju våta fläckar! Hela hallen stinker som en ostfabrik!”";
+                            story.StinkandeHall = true;
+                            return false;
+
+                        default:
+                            meddelande += "Du smyger tyst upp för trappan.\n";
+                            return true;
+                    }
+
+                case Sovrum sovrum:
+                    switch (s.Ryggsack.GetAllaSaker()
+                        .OfType<Klader>()
+                        .FirstOrDefault(k => k.Namn == "Sidenkalsonger"))
+                    {
+                        case Klader k when !k.ArAktiv:
+                            meddelande += "\nDu går ut från sovrummet och springer rakt i armarna på herr von Krångel. Han blir misstänksam och börjar rota i din ryggsäck. Plötsligt får han tag i de exklusiva sidenkalsongerna och utbrister: ”Vad i hela friden! Du understår dig väl inte att stjäla mina exklusiva sidenkalsonger! Det här blir en prick i tjänsteprotokollet!” Herr von Krångel tar sidenkalsongerna ur ryggsäcken och går med arga steg in i sovrummet med dem, muttrande för sig själv: ”Det är märkligt att inte tjänstefolket kan lämna mina saker i fred!”";
+                            s.Ryggsack.GetAllaSaker().Remove(k);
+                            sovrum.SakerIRummet.Add(k);
+                            story.AntalOvertramp++;
+                            return true;
+
+
+                        default:
+                            meddelande += "\nDu går ut från sovrummet och springer rakt i armarna på herr von Krångel. Han blir misstänksam och börjar rota i din ryggsäck men hittar ingenting misstänkt där. Du hör honom muttra: ”Jävla tjänstefolk som snokar i mitt sovrum.”";
+                            return true;
+                    }
+
+                case VonKrangelBadrum vonKrangelBadrum:
+                    switch (s.Ryggsack.GetAllaSaker()
+                        .OfType<AllmanSak>()
+                        .FirstOrDefault(a => a.Namn == "Rakhyvel"))
+                    {
+                        case AllmanSak a when a.ArAktiv:
+                            meddelande += "\nDu går ut från badrummet och springer rakt i armarna på herr von Krångel. Han ser på dig med arga ögon och utbrister: ”Vad i hela friden! Du understår dig väl inte att använda min exklusiva rakhyvel! Tjänstefolk har ett eget badrum och de får själva hålla sig med rakdon! Det här blir en prick i tjänsteprotokollet!” Herr von Krångel tar ifrån dig rakhyveln och går med arga steg in i badrummet med den, muttrande för sig själv: ”Det är märkligt att inte tjänstefolket kan lämna mina saker i fred!”";
+                            s.Ryggsack.GetAllaSaker().Remove(a);
+                            vonKrangelBadrum.SakerIRummet.Add(a);
+                            story.TagitRakhyvel = true;
+                            story.AntalOvertramp++;
+                            return true;
+
+                        default:
+                            meddelande += "\nDu går ut från badrummet och springer rakt i armarna på herr von Krångel. Han tittar misstänksamt på din ryggsäck. Du hör honom muttra: ”Jävla tjänstefolk som snokar i mitt badrum.”";
+                            return true;
+                    }
+                    
+                default:
+                    return true;
+            }
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Rooms/Kallare.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+using static System.Console;
+using static System.Windows.Forms.LinkLabel;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace Tjanaren.Rooms
+{
+    public class Kallare : Rum
+    {
+        public Kallare() : base("Källaren",
+"Luften här nere är kall och luktar fuktig jord. Högt uppe på väggen sitter en hylla." +
+                    "Ett släpande ljud hörs inifrån mörkret. Du hör också ljudet av forsande vatten.")
+        {
+            VisaNamn = "i källaren";
+            OppnaUtgangar("Upp", "Soder", "Norr", "Oster", "Vaster");
+        }
+
+
+        public override bool KanGaIn(Spelare s, StoryState story, out string meddelande)
+        {
+            meddelande = "";
+            if (s.NuvarandeRum is Hall d)
+                if (s.AktivtSkodon == Bekladnadstyp.Ute.ToString())
+                {
+                    meddelande += "Dånandet från dina tunga steg i trappan ekar fortfarande mellan källarväggarna.\n" +
+                    "Det fuktiga betonggolvet här nere verkar nästan vibrera av oväsendet.";
+                }
+                else
+                {
+
+                    meddelande += "Du smyger ner för trappan och landar mjukt på det kalla källargolvet.\n" + "Dina steg är nästan ljudlösa i tystnaden häruppe.";
+                }
+
+            // Spelaren får alltid komma in i källaren
+            return true;
+        }
+
+        public override string UndersokRum(Spelare spelare, StoryState story)
+        {
+            string output = "";
+            var tofflor = SakerIRummet.Find(s => s.Namn.ToLower().Contains("tofflor"));
+
+            // 1. Hitta plagget (vi kollar vad som faktiskt sitter på fötterna)
+            var p = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Klader>()
+                .FirstOrDefault(p => p.ArAktiv && (p.Typ == Bekladnadstyp.Ute || p.Typ == Bekladnadstyp.Inne));
+
+            if (story.HeltRentIKallaren)
+                return "\nKällargolvet är rent och torrt. Inte ett spår av den tidigare översvämningen finns kvar.\n";
+
+            // 2. Switchen som bygger upp texten baserat på fotbeklädnad
+            switch (p)
+            {
+                case null:
+                    // Spelaren är barfota
+                    output += "\nDet iskalla källarvattnet klafsar obehagligt mellan tårna. Du blir dyngsur!\n";
+                    break;
+
+                case var k when !k.SkyddarMotVatten:
+                    // Har skor, men de läcker
+                    string ljudLäck = k.Typ == Bekladnadstyp.Ute ? "dunsar" : "ploppar";
+                    output += $"\nDina skor {ljudLäck} i vätan, men fukten tränger igenom. De skyddar inte mot vatten!\n";
+                    break;
+
+                case var k when k.SkyddarMotVatten:
+                    // Har skor och de är täta
+                    string ljudTät = k.Typ == Bekladnadstyp.Ute ? "dunsar tungt" : "ploppar hemtrevligt";
+                    output += $"\nDina skor {ljudTät} mot betongen och håller dina fötter torra.\n";
+                    break;
+            }
+
+            // Retur till motorn så JAWS får något att bita i
+            return output;
+        }
+
+        public override string UtforUnderhall(Spelare spelare, StoryState story)
+        {
+            var mopp = spelare.Ryggsack.GetAllaSaker()
+     .OfType<Redskap>()
+     .FirstOrDefault(r => r.Namn == "Mopp" && r.ArAktiv);
+
+            var hink = spelare.Ryggsack.GetAllaSaker()
+                .OfType<Redskap>()
+                .FirstOrDefault(r => r.Namn == "Hink" && r.ArAktiv);
+
+            var vattentaligaSkor = spelare.Ryggsack.GetAllaSaker()
+    .OfType<Klader>()
+    .FirstOrDefault(k => k.ArAktiv && k.SkyddarMotVatten);
+
+            switch (true)
+            {
+                case true when story.HeltRentIKallaren:
+                    return "\nDu ser dig omkring och konstaterar att källaren redan är ordentligt städad. Här finns inget mer att göra.";
+
+                case true when !story.RorArLagat:
+                    return "\nDet forsande vattnet gör det omöjligt att städa ordentligt. Du måste åtgärda problemet först.";
+
+                case true when !story.SkurvattenKlart:
+                    return "\nDu ser dig omkring. Det här kräver en ordentlig rengöring, men du har ännu inte gjort alla förberedelser.";
+
+                case true when vattentaligaSkor == null:
+                    return "\nDu behöver lämpliga skor som tål vatten för det här uppdraget.";
+
+                case true when hink == null:
+                    return "\nDu behöver något att ha rengöringsvattnet i. Se också till att ha utrustningen framme när du börjar.";
+
+                case true when mopp == null:
+                    return "\nDet här golvet blir inte rent av sig självt. Du behöver något lämpligt att rengöra det med, och du måste ha det framme.";
+
+                default:
+                    story.HeltRentIKallaren = true;
+                    story.UtfordaUppgifter++;
+                    mopp.ArRen = false;
+
+                    Beskrivning = "Du har kommit ner i källaren. Här luktar det nystädat och från pannrummet hörs ett svagt susande.";
+
+                    return "\nDu tar itu med det omfattande städarbetet. " +
+                           "Det smutsiga vattnet skvalpar medan du arbetar dig fram över källargolvet.\n" +
+                           "Du skrubbar, skurar och kämpar dig vidare in i pannrummet, " +
+                           "där resterna efter vattenläckan fortfarande gör sig påminda.\n" +
+                           "Efter ett rejält arbetspass är både källaren och pannrummet äntligen rena.\n" +
+                           "Du betraktar resultatet med tillfredsställelse. " +
+                           "Moppen däremot har sett betydligt bättre dagar.";
+            }
+
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Core/Spelmotor.cs">
+using Tjanaren.Modeller;
+using Tjanaren.Rooms;
+
+namespace Tjanaren.Core
+{
+    public class Spelmotor
+    {
+        public Spelare _spelare;
+
+        private WorldMap _worldMap;
+
+        private StoryState _story;
+
+        private bool _isInventoryOpen = false;
+        public bool IsInventoryOpen => _isInventoryOpen;
+        public Inventory Ryggsack => _spelare.Ryggsack;
+
+        private bool _isRoomMenuOpen = false;
+        public bool IsRoomMenuOpen => _isRoomMenuOpen;
+
+        private bool _isExaminingObject = false;
+        public bool IsExaminingObject => _isExaminingObject;
+
+        // Nytt: Hantering av föremålsval
+        private bool _isSelectingItem = false;
+        public bool IsSelectingItem => _isSelectingItem;
+
+        private List<Spelsak> _itemsToSelect = new List<Spelsak>();
+        public List<Spelsak> ItemsToSelect => _itemsToSelect;
+
+        public int SelectedItemIndex { get; set; } = 0;
+
+        public Spelmotor()
+        {
+            _story = new StoryState();
+            _worldMap = new WorldMap();
+
+            Rum startRum = Rumskarta.SkapaVarlden(_worldMap, _story);
+            _spelare = new Spelare(startRum);
+        }
+
+        public string HamtaStartText()
+        {
+            string intro = "--- TJÄNARE HOS HERRSKAPET VON KRÅNGEL ---\n\n";
+            intro += "Välkommen till Tjänaren!\n";
+            intro += "Regnet piskar mot nacken när du står utanför den gamla träbyggnaden.\n";
+            intro += "Du har blivit anställd för att städa upp efter familjen Von Krångel,\n";
+            intro += "men de dömande blickarna från fönstren antyder att de förväntar sig underverk.\n\n";
+
+            intro += "Du känner tyngden av ryggsäcken på ryggen,\n";
+            intro += "och dina boots är ordentligt snörade på fötterna – bäst att inte smutsa ner finmattorna...\n";
+            intro += "\n--------------------------------------------------\n\n";
+
+            intro += _spelare.NuvarandeRum.VisaBeskrivning();
+
+            return intro;
+        }
+
+        public string HanteraInmatning(ConsoleKey tangent)
+        {
+            string output = "";
+
+            if (_isExaminingObject)
+            {
+                return HanteraObjektundersokning(tangent);
+            }
+
+            // Om vi är i föremålsvalsläge, hantera det först
+            if (_isSelectingItem)
+            {
+                return HanteraForemalsvalet(tangent);
+            }
+
+            if (_isInventoryOpen)
+            {
+                return _spelare.Ryggsack.HanteraInmatning(tangent, _spelare, _story, () => _isInventoryOpen = false);
+            }
+
+            if (_isRoomMenuOpen)
+            {
+                if (tangent == ConsoleKey.Escape)
+                {
+                    _isRoomMenuOpen = false;
+                    return "Du avslutar underhållet.";
+                }
+
+                if (tangent >= ConsoleKey.D1 && tangent <= ConsoleKey.D9)
+                {
+                    return _spelare.NuvarandeRum.HanteraUnderhallsval(
+                        tangent, _spelare, _story);
+                }
+
+                return "";
+            }
+
+            switch (tangent)
+            {
+                case ConsoleKey.I:
+                    _isInventoryOpen = true;
+                    return "";
+
+                case ConsoleKey.S:
+                    output = _spelare.VisaStatus(_story);                    
+                    break;
+
+                case ConsoleKey.U:
+                    output = $"\nDu ser dig noga omkring i {_spelare.NuvarandeRum.Namn}...\n";
+                    output += _spelare.NuvarandeRum.UndersokRum(_spelare, _story);
+                    break;
+
+                case ConsoleKey.T:
+                    var lista = TaUppSak();
+
+                    if (lista.Count == 1)
+                    {
+                        output = VerkstallUpplockning(lista[0]);
+                    }
+                    else if (lista.Count == 0)
+                    {
+                        output = "\nDet finns inget här att plocka upp.";
+                    }
+                    else
+                    {
+                        _isSelectingItem = true;
+                        _itemsToSelect = lista;
+                        SelectedItemIndex = 0;
+                        output = VisaUpplockningsmeny(lista);
+                    }
+                    break;
+
+                case ConsoleKey.B:
+                    output = _spelare.NuvarandeRum.LasLangBeskrivning();
+                    break;
+
+                case ConsoleKey.M:
+                    var underhallsrum = _spelare.NuvarandeRum;
+                    output = underhallsrum.UtforUnderhall(_spelare, _story);
+                    _isRoomMenuOpen = underhallsrum.HarUnderhallsmeny;
+                    break;
+
+                case ConsoleKey.O:
+                    var objekt = _spelare.NuvarandeRum.VisaObjektLista();
+
+                    if (objekt.Count == 0)
+                    {
+                        output = "Det finns inget här att undersöka.";
+                    }
+                    else
+                    {
+                        _isExaminingObject = true;
+                        output = VisaObjektmeny(objekt);
+                    }
+                    break;
+
+                case ConsoleKey.UpArrow:
+                    output = FlyttaSpelare("Norr");
+                    break;
+
+                case ConsoleKey.DownArrow:
+                    output = FlyttaSpelare("Soder");
+                    break;
+
+                case ConsoleKey.RightArrow:
+                    output = FlyttaSpelare("Oster");
+                    break;
+
+                case ConsoleKey.LeftArrow:
+                    output = FlyttaSpelare("Vaster");
+                    break;
+
+                case ConsoleKey.PageUp:
+                    output = FlyttaSpelare("Upp");
+                    break;
+
+                case ConsoleKey.PageDown:
+                    output = FlyttaSpelare("Ner");
+                    break;
+
+                default:
+                    output = _spelare.NuvarandeRum.VisaBeskrivning();
+                    break;
+            }
+
+            return output;
+        }
+
+        private string HanteraForemalsvalet(ConsoleKey tangent)
+        {
+            if (tangent == ConsoleKey.Escape)
+            {
+                _isSelectingItem = false;
+                _itemsToSelect.Clear();
+                SelectedItemIndex = 0;
+
+                return _spelare.NuvarandeRum.VisaBeskrivning();
+            }
+
+            int val = (int)tangent - (int)ConsoleKey.D1;
+
+            if (val >= 0 && val < _itemsToSelect.Count)
+            {
+                var valdSak = _itemsToSelect[val];
+                string resultat = VerkstallUpplockning(valdSak);
+
+                _isSelectingItem = false;
+                _itemsToSelect.Clear();
+                SelectedItemIndex = 0;
+
+                return resultat;
+            }
+
+            return VisaUpplockningsmeny(_itemsToSelect);
+        }
+        
+        private string FlyttaSpelare(string riktning)
+        {
+            string logg = "";
+            string exitText;
+
+            bool visadeExit = _spelare.NuvarandeRum.VisaExitMeddelande(riktning, out exitText);
+
+            if (_spelare.NuvarandeRum.Utgangar.ContainsKey(riktning))
+            {
+                Rum hoppRum = _spelare.NuvarandeRum.Utgangar[riktning];
+
+                if (hoppRum != null)
+                {
+                    bool farGaIn = hoppRum.KanGaIn(_spelare, _story, out string rumMeddelande);
+
+                    logg += rumMeddelande;
+
+                    if (farGaIn)
+                    {
+                        logg += exitText;
+                        _spelare.NuvarandeRum = hoppRum;
+                        logg += _spelare.NuvarandeRum.VisaBeskrivning(visadeExit);
+                    }
+                    return logg;
+                }
+
+                Position? nuvarandePos = _spelare.NuvarandeRum.Plats;
+                if (nuvarandePos != null)
+                {
+                    int x = nuvarandePos.X; int y = nuvarandePos.Y; int z = nuvarandePos.Z;
+
+                    switch (riktning)
+                    {
+                        case "Norr": y++; break;
+                        case "Soder": y--; break;
+                        case "Oster": x++; break;
+                        case "Vaster": x--; break;
+                        case "Upp": z++; break;
+                        case "Ner": z--; break;
+                    }
+
+                    Position nastaPos = new Position(x, y, z);
+                    Rum nastaRum = _worldMap.HamtaRum(nastaPos);
+
+                    if (nastaRum != null)
+                    {
+                        bool farGaIn = nastaRum.KanGaIn(_spelare, _story, out string nastaRumMeddelande);
+
+                        logg += nastaRumMeddelande;
+
+                        if (farGaIn)
+                        {
+                            logg += exitText;
+                            _spelare.NuvarandeRum = nastaRum;
+                            logg += _spelare.NuvarandeRum.VisaBeskrivning(visadeExit);
+                        }
+                    }
+                    else
+                    {
+                        logg += "Där är det stopp, det finns inget rum åt det hållet.";
+                    }
+                }
+            }
+            else
+            {
+                logg += "Där är det stopp, det finns ingen utgång åt det hållet.";
+            }
+
+            return logg;
+        }
+
+        // Denna anropas fortfarande av case ConsoleKey.T
+        public List<Spelsak> TaUppSak()
+        {
+            // Vi hämtar de saker som går att ta
+            var sakerAttTa = _spelare.NuvarandeRum.SakerIRummet
+                .Where(s => s.KanPlockasUpp && !s.ArGomd)
+                .ToList();
+
+            // Vi returnerar listan direkt till Form1. 
+            // Om listan är tom, vet fönstret att det inte finns något att plocka upp.
+            return sakerAttTa;
+        }
+
+        // En ny liten hjälpreda som faktiskt flyttar saken när du valt i listan
+        public string VerkstallUpplockning(Spelsak valdSak)
+        {           
+            if (valdSak != null)
+            {
+                    _spelare.Ryggsack.LaggTill(valdSak);
+                _spelare.NuvarandeRum.SakerIRummet.Remove(valdSak);
+                if (valdSak.ArAktiv)
+                {
+                    return $"\nDu plockar upp {valdSak.Namn} och håller i handen.";
+                }
+                return $"\nDu plockar upp {valdSak.Namn} och lägger i ryggsäcken.";
+            }
+            return "\nInget valdes.";
+        }
+
+        private string VisaObjektmeny(List<Spelsak> objekt)
+        {
+            string output = "Vad vill du undersöka?\n";
+
+            for (int i = 0; i < objekt.Count; i++)
+            {
+                output += $"{i + 1}. {objekt[i].Namn}\n";
+            }
+
+            output += "\nEscape för att gå tillbaka.";
+            return output;
+        }
+
+        private string VisaUpplockningsmeny(List<Spelsak> saker)
+        {
+            string output = "\nVad vill du plocka upp?\n";
+
+            for (int i = 0; i < saker.Count; i++)
+            {
+                output += $"{i + 1}. {saker[i].Namn}\n";
+            }
+
+            output += "\nEscape för att avbryta.";
+            return output;
+        }
+
+        private string HanteraObjektundersokning(ConsoleKey tangent)
+        {
+            if (tangent == ConsoleKey.Escape)
+            {
+                _isExaminingObject = false;
+                return _spelare.NuvarandeRum.VisaBeskrivning();
+            }
+
+            var objekt = _spelare.NuvarandeRum.VisaObjektLista();
+
+            int val = (int)tangent - (int)ConsoleKey.D1;
+
+            if (val >= 0 && val < objekt.Count)
+            {
+                _isExaminingObject = false;
+
+                return _spelare.NuvarandeRum.UndersokValdSak(
+                    objekt[val], _spelare);
+            }
+
+            return VisaObjektmeny(objekt);
+        }
+    }
+}
+</file>
+
+<file path="Tjanaren/Form1.cs">
+using Tjanaren.Core;
+using Tjanaren.Modeller.Saker;
+
+namespace Tjanaren
+{
+    public partial class Form1 : Form
+    {
+        RichTextBox rtbDisplay;
+        ListBox lstInventory;
+        ListBox lstRoomItems;
+
+        NavButton btnNav;
+        Spelare spelare;
+        Spelmotor motor;
+
+        public Form1()
+        {
+            InitializeComponent();
+            motor = new Spelmotor();
+
+            btnNav = new NavButton
+            {
+                Text = "Navigation (Här kan du gå med pilarna)",
+                Dock = DockStyle.Bottom,
+                Height = 50,
+                TabIndex = 1
+            };
+
+            lstInventory = new ListBox
+            {
+                Dock = DockStyle.Fill,
+                Visible = false,
+                Font = new Font("Consolas", 12),
+                TabIndex = 2
+            };
+
+            lstRoomItems = new ListBox
+            {
+                Dock = DockStyle.Fill,
+                Visible = false,
+                Font = new Font("Consolas", 12),
+                TabIndex = 4 // Nytt TabIndex
+            };
+
+            rtbDisplay = new RichTextBox
+            {
+                Dock = DockStyle.Fill,
+                ReadOnly = true,
+                Font = new Font("Consolas", 12),
+                TabIndex = 3
+            };
+
+            this.Controls.Add(lstInventory);
+            this.Controls.Add(lstRoomItems);
+            this.Controls.Add(rtbDisplay);
+            this.Controls.Add(btnNav);
+            this.KeyPreview = true;
+            this.KeyDown += Form1_KeyDown;
+
+            string startHalsning = motor.HamtaStartText();
+            VisaRum(startHalsning);
+
+            rtbDisplay.Focus();
+        }
+
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+
+            if (e.KeyCode == Keys.F6 || e.KeyCode == Keys.Tab)
+            {
+                bool framat = !e.Shift;
+
+                this.SelectNextControl(this.ActiveControl, framat, true, true, true);
+
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
+            }
+            ConsoleKey tryckt = (ConsoleKey)e.KeyCode;
+
+            // --- NUMRERAT UP PLOCKNINGSVAL ---
+            if (motor.IsSelectingItem &&
+                !(rtbDisplay.Focused &&
+                  (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down ||
+                   e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)))
+            {
+                ConsoleKey menyTangent = tryckt;
+
+                if (e.KeyCode >= Keys.NumPad1 && e.KeyCode <= Keys.NumPad9)
+                {
+                    menyTangent = (ConsoleKey)((int)ConsoleKey.D1 +
+                        (int)(e.KeyCode - Keys.NumPad1));
+                }
+
+                string resultat = motor.HanteraInmatning(menyTangent);
+                VisaRum(resultat);
+
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
+            // --- NAVIGATION ---
+            if (btnNav.Focused)
+            {
+                if (tryckt == ConsoleKey.UpArrow || tryckt == ConsoleKey.DownArrow ||
+                    tryckt == ConsoleKey.LeftArrow || tryckt == ConsoleKey.RightArrow || tryckt == ConsoleKey.PageDown || tryckt == ConsoleKey.PageUp)
+                {
+                    string resultat = motor.HanteraInmatning(tryckt);
+                    VisaRum(resultat);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    return;
+                }
+            }
+
+            // --- RYGGSÄCK (ÖPPEN) ---
+            if (motor.IsInventoryOpen && lstInventory.Visible && lstInventory.Focused)
+            {
+                if (tryckt == ConsoleKey.Escape || tryckt == ConsoleKey.I)
+                {
+                    motor.HanteraInmatning(ConsoleKey.Escape);
+
+                    var rum = motor._spelare.NuvarandeRum;
+                    string rumsInfo = $"{rum.Namn}\n{rum.Beskrivning}";
+                    VisaRum(rumsInfo);
+                    btnNav.Focus();
+                    return;
+                }
+
+                motor.Ryggsack.MarkeratIndex = lstInventory.SelectedIndex;
+                string resultatInv = motor.HanteraInmatning(tryckt);
+
+                if (!string.IsNullOrEmpty(resultatInv))
+                {
+                    // rtbDisplay.Clear();
+                    rtbDisplay.AppendText(resultatInv);
+                    lstInventory.AccessibleName = resultatInv;
+                }
+                VisaRyggsack();
+                return;
+            }
+
+            if (motor.IsRoomMenuOpen &&
+                !(rtbDisplay.Focused &&
+                  (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down ||
+                   e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)))
+            {
+                ConsoleKey menyTangent = tryckt;
+
+                if (e.KeyCode >= Keys.D1 && e.KeyCode <= Keys.D9)
+                {
+                    menyTangent = (ConsoleKey)((int)ConsoleKey.D1 + (int)(e.KeyCode - Keys.D1));
+                }
+                else if (e.KeyCode >= Keys.NumPad1 && e.KeyCode <= Keys.NumPad9)
+                {
+                    menyTangent = (ConsoleKey)((int)ConsoleKey.D1 + (int)(e.KeyCode - Keys.NumPad1));
+                }
+
+                string resultat = motor.HanteraInmatning(menyTangent);
+
+                if (!string.IsNullOrEmpty(resultat))
+                {
+                    rtbDisplay.Text = resultat;
+                }
+
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
+
+            if (tryckt == ConsoleKey.C && rtbDisplay.Visible)
+            {
+                rtbDisplay.Clear();
+                rtbDisplay.Focus();
+
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
+            }
+
+
+            // --- OBJEKTUNDERSÖKNING ---
+            if (motor.IsExaminingObject &&
+    !(rtbDisplay.Focused &&
+      (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down ||
+       e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)))
+            {
+                ConsoleKey menyTangent = tryckt;
+
+                if (e.KeyCode >= Keys.NumPad1 && e.KeyCode <= Keys.NumPad9)
+                {
+                    menyTangent = (ConsoleKey)((int)ConsoleKey.D1 +
+                        (int)(e.KeyCode - Keys.NumPad1));
+                }
+
+                string resultat = motor.HanteraInmatning(menyTangent);
+                VisaRum(resultat);
+
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+                return;
+            }
+            
+                // --- KOMMANDON (I, S, U, T, B) ---
+                if (tryckt == ConsoleKey.I || tryckt == ConsoleKey.S || tryckt == ConsoleKey.U || tryckt == ConsoleKey.T || tryckt == ConsoleKey.B || tryckt == ConsoleKey.M || tryckt == ConsoleKey.O)
+            {
+                string resultatKommando = motor.HanteraInmatning(tryckt);
+
+                if (motor.IsSelectingItem)
+                {
+                    VisaRum(resultatKommando);
+                }
+                else if (motor.IsInventoryOpen)
+                {
+                    // rtbDisplay.Clear();
+                    lstInventory.AccessibleName = "Inventarie";
+                    VisaRyggsack();
+                }
+                else
+                {
+                    VisaRum(resultatKommando);
+                }
+            }
+        }
+        
+        private void VisaRyggsack()
+        {
+            btnNav.Visible = false;
+            lstInventory.Dock = DockStyle.Fill;
+            rtbDisplay.Dock = DockStyle.Bottom;
+            rtbDisplay.Height = 100;
+            rtbDisplay.Visible = true;
+            lstInventory.Visible = true;
+
+            int nuvarandeIndex = lstInventory.SelectedIndex;
+            lstInventory.Items.Clear();
+            foreach (var sak in motor.Ryggsack.GetAllaSaker())
+            {
+                string status = "";
+                if (sak is Klader k) status = k.ArAktiv ? " (påtagen)" : " (i ryggsäcken)";
+                else if (sak is Redskap r) status = r.ArAktiv ? " (i handen)" : " (i ryggsäcken)";
+                else if (sak is AllmanSak a) status = a.ArAktiv ? " (i handen)" : " (i ryggsäcken)";
+                else if (sak is Livsmedel l) status = l.ArAktiv ? " (i handen)" : " (i ryggsäcken)";
+                lstInventory.Items.Add($"{sak.Namn}{status}");
+            }
+
+            if (lstInventory.Items.Count > 0)
+            {
+
+                if (nuvarandeIndex >= lstInventory.Items.Count)
+                    nuvarandeIndex = lstInventory.Items.Count - 1;
+
+                lstInventory.SelectedIndex = nuvarandeIndex != -1 ? nuvarandeIndex : 0;
+            }
+
+            lstInventory.Focus();
+        }           
+
+        private void VisaRum(string resultat)
+        {
+            lstInventory.Visible = false;
+            btnNav.Visible = true;
+            rtbDisplay.Visible = true;
+            lstInventory.Dock = DockStyle.Fill;
+            rtbDisplay.Dock = DockStyle.Fill;
+            // rtbDisplay.Clear();
+
+            if (!string.IsNullOrEmpty(resultat))
+            {
+                rtbDisplay.AppendText(resultat);
+            }
+
+            // rtbDisplay.Focus();
+        }
+    }
+
+    public class NavButton : Button
+    {
+        protected override bool IsInputKey(Keys keyData)
+        {
+            switch (keyData)
+            {
+                case Keys.Up:
+                case Keys.Down:
+                case Keys.Left:
+                case Keys.Right:
+                    return true;
+                default:
+                    return base.IsInputKey(keyData);
+            }
+        }
+    }
+}
+</file>
+
+</files>

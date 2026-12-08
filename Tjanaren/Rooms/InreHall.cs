@@ -58,7 +58,7 @@ namespace Tjanaren.Rooms
 
                 case "inne":
                     output += $"\nDina {spelare.AktivtSkodonNamn} glider ljudlöst över den mjuka mattan.\n";
-                    output += $"Du förnimmer något under foten men sulorna på dina {spelare.AktivtSkodonNamn} är för tjocka för att du ska kunna veta vad det är.\n";
+                    output += $"Du förnimmer något under foten men sulorna på dina {spelare.AktivtSkodonNamn} är för tjocka för att du ska kunna veta vad det är. Kanske skulle du känna bättre utan {spelare.AktivtSkodonNamn}.\n";
                     break;
 
                 default: // Täcker in både barfota och annat
